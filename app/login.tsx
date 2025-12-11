@@ -30,7 +30,7 @@ export default function login() {
 
     try {
       const response = await fetch(
-        `https://esan-tesp-ds-paw.web.ua.pt/tesp-ds-g20/api-selenite/auth/login`,
+        `https://esan-tesp-ds-paw.web.ua.pt/tesp-ds-g20/api-selenite?endpoint=auth_login`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
