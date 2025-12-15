@@ -1,0 +1,113 @@
+{
+  "base": {
+    "username": "Utilizador",
+    "avatar_alt": "Imagem de perfil",
+    "background_alt": "Imagem de fundo",
+    "search_alt": "Animação de pesquisa"
+  },
+  "login": {
+    "page_title": "Entrar",
+    "title": "Aceda à sua conta",
+    "subtitle": "Entre na Selenite e continue a sua jornada de partilha e criatividade.",
+    "email": "E-mail",
+    "password": "Senha",
+    "button": "Entrar",
+    "register_text": "Ainda não tem conta?",
+    "register_link": "Crie a sua conta"
+  },
+  "register": {
+    "page_title": "Criar conta",
+    "title": "Registe-se na Selenite",
+    "subtitle": "Junte-se à comunidade e partilhe o seu talento, conhecimento e criatividade.",
+    "username": "Nome de utilizador",
+    "email": "E-mail",
+    "password": "Senha",
+    "confirm_password": "Confirmar senha",
+    "birth": "Data de nascimento",
+    "birth_sub": "Esta informação é privada e não será mostrada publicamente nem usada para personalizar o conteúdo.",
+    "day": "Dia",
+    "month": "Mês",
+    "year": "Ano",
+    "button": "Registar",
+    "signin_text": "Já tem conta?",
+    "signin_link": "Inicie sessão"
+  },
+  "navbar": {
+    "home": "Início",
+    "username": "Utilizador",
+    "conversation": "Mensagens",
+    "notification": "Notificações",
+    "definition": "Definições",
+    "add_post": "Nova publicação",
+    "signout": "Sair"
+  },
+  "home": {
+    "page_title": "Início",
+    "view_all": "Tudo",
+    "view_communities": "Comunidades",
+    "view_search": "Explorar"
+  },
+  "profile": {
+    "page_title": "Perfil",
+    "follows": "Seguidores",
+    "view_all": "Publicações",
+    "view_communities": "Comunidades",
+    "view_likes": "Favoritos"
+  },
+  "notifications": {
+    "page_title": "Notificações"
+  },
+  "conversations": {
+    "page_title": "Mensagens"
+  },
+  "definitions": {
+    "page_title": "Definições",
+    "language": {
+      "name": "Português",
+      "title": "Idioma",
+      "sub_title": "Escolha o idioma da aplicação."
+    },
+    "theme": {
+      "title": "Tema",
+      "sub_title": "Alterne entre modo claro e escuro.",
+      "light": "Claro",
+      "dark": "Escuro"
+    }
+  },
+  "create_post": {
+    "exclusive_options": {
+      "0": "Publicação não exclusiva",
+      "1": "Publicação exclusiva"
+    },
+    "textarea": "Escreva algo...",
+    "file_input": "Carregar imagem",
+    "submit": "Publicar"
+  },
+  "create_community": {
+    "title": "Criar comunidade",
+    "description": "Aqui pode criar as suas comunidades",
+    "name": {
+      "title": "Nome da comunidade",
+      "description": "Insira o nome da comunidade"
+    },
+    "avatar": {
+      "title": "Imagem de perfil",
+      "description": "Carregue a imagem de perfil"
+    },
+    "background": {
+      "title": "Imagem de fundo",
+      "description": "Carregue a imagem de fundo"
+    },
+    "submit": "Criar"
+  },
+  "post": {
+    "avatar": "Imagem de perfil",
+    "text": "Conteúdo da publicação",
+    "image": "Imagem da publicação"
+  },
+  "post_visualizer": {
+    "write": "Escreva um comentário...",
+    "send": "Enviar",
+    "no_comments": "Ainda sem comentários"
+  }
+}

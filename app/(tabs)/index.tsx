@@ -1,15 +1,14 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import Post from "./../../components/posts/post";
 
 export default function Index() {
   return (
     <View
       style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
+        marginBlock: 20,
       }}
     >
-      <Text>home page</Text>
+      <Post />
     </View>
   );
 }
