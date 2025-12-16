@@ -1,21 +1,48 @@
+import { PostType } from "@/utils/types";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";
 import translation from "./../../translation/pt.json";
-import styles from "./post_style";
+import styles from "./post_container";
 
-export default function Post() {
+type Props = {
+  info: PostType;
+};
+
+export default function Post({ info }: Props) {
   return (
     <View style={styles.post}>
+      {/* Header: avatar + name */}
       <TouchableOpacity style={styles.info}>
-        <Image style={styles.smallAvatar} />
-        <Text style={styles.name}>{translation.base.username}</Text>
+        {info.avatar ? (
+          <Image
+            style={styles.smallAvatar}
+            source={{ uri: `data:${info.avatar_mime};base64,${info.avatar}` }}
+          />
+        ) : (
+          <View style={[styles.smallAvatar, { backgroundColor: "#ccc" }]} />
+        )}
+        <Text style={styles.name}>
+          {info.name || translation.base.username}
+        </Text>
       </TouchableOpacity>
 
-      <Text style={styles.text}>{translation.post.text}</Text>
+      {/* Text content */}
+      {info.text ? (
+        <Text style={styles.text}>{info.text}</Text>
+      ) : (
+        <Text style={styles.text}>{translation.post.text}</Text>
+      )}
 
-      <Image style={styles.imgContent} />
+      {/* Image content */}
+      {info.image && info.mime ? (
+        <Image
+          style={styles.imgContent}
+          source={{ uri: `data:${info.mime};base64,${info.image}` }}
+        />
+      ) : null}
 
+      {/* Footer: likes + comments */}
       <View style={styles.flexH}>
         <TouchableOpacity style={styles.likeBtn}>
           <Svg width={15} height={15} viewBox="0 0 15 15" fill="none">
@@ -31,7 +58,7 @@ export default function Post() {
               </ClipPath>
             </Defs>
           </Svg>
-          <Text style={styles.likesCount}>0</Text>
+          <Text style={styles.likesCount}>{info.likes}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.commentBtn}>
@@ -41,7 +68,7 @@ export default function Post() {
               fill="black"
             />
           </Svg>
-          <Text style={styles.commentsCount}>0</Text>
+          <Text style={styles.commentsCount}>{info.comments}</Text>
         </TouchableOpacity>
       </View>
     </View>

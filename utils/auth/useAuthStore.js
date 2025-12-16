@@ -1,51 +1,42 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { deleteToken, getToken, saveToken } from "./tokenStorage.js";
+import { deleteToken, getToken, saveToken } from "./tokenStorage";
 
 export const useAuthStore = create(
   persist(
-    (set, get) => ({
-      isLoggedIn: false,
+    (set) => ({
+      token: null,
       userProfile: null,
-
       isLoading: true,
+
+      initializeAuth: async () => {
+        set({ isLoading: true });
+
+        try {
+          const token = await getToken();
+          set({ token: token ?? null, isLoading: false });
+        } catch {
+          set({ token: null, isLoading: false });
+        }
+      },
 
       login: async (token, userData) => {
         await saveToken(token);
-        set({ isLoggedIn: true, userProfile: userData, isLoading: false });
+        set({ token, userProfile: userData, isLoading: false });
       },
 
       logout: async () => {
         await deleteToken();
-        set({ isLoggedIn: false, userProfile: null, isLoading: false });
-      },
-
-      initializeAuth: async () => {
-        const persistedIsLoggedIn = get().isLoggedIn;
-
-        try {
-          if (persistedIsLoggedIn) {
-            const token = await getToken();
-
-            if (token) {
-              set({ isLoading: false });
-            } else {
-              set({ isLoggedIn: false, userProfile: null, isLoading: false });
-            }
-          } else {
-            set({ isLoading: false });
-          }
-        } catch (error) {
-          console.error("Auth Initialization Failed:", error);
-          set({ isLoggedIn: false, userProfile: null, isLoading: false });
-        }
+        set({ token: null, userProfile: null, isLoading: false });
       },
     }),
-
     {
-      name: "auth-non-sensitive-storage",
+      name: "auth-storage",
       getStorage: () => AsyncStorage,
+      partialize: (state) => ({
+        userProfile: state.userProfile,
+      }),
     }
   )
 );

@@ -12,6 +12,7 @@
     "email": "E-mail",
     "password": "Senha",
     "button": "Entrar",
+    "loading": "A carregar...",
     "register_text": "Ainda não tem conta?",
     "register_link": "Crie a sua conta"
   },
@@ -38,10 +39,11 @@
     "conversation": "Mensagens",
     "notification": "Notificações",
     "definition": "Definições",
-    "add_post": "Nova publicação",
+    "profile": "Perfil",
     "signout": "Sair"
   },
   "home": {
+    "add_post": "Nova publicação",
     "page_title": "Início",
     "view_all": "Tudo",
     "view_communities": "Comunidades",
@@ -75,6 +77,7 @@
     }
   },
   "create_post": {
+    "title": "Nova publicação",
     "exclusive_options": {
       "0": "Publicação não exclusiva",
       "1": "Publicação exclusiva"

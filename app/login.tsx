@@ -1,4 +1,7 @@
 import { useAuthStore } from "@/utils/auth/useAuthStore";
+import { i18n } from "@/utils/language/i18n";
+import { useLanguageStore } from "@/utils/language/languageState";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   Alert,
@@ -10,11 +13,14 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { URL } from "./../config.js";
 
 export default function login() {
+  const { lang } = useLanguageStore();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const globalLogin = useAuthStore((state) => state.login);
 
@@ -26,23 +32,18 @@ export default function login() {
       password: password,
     };
 
-    console.log("Sending data: ", formData);
-
     try {
-      const response = await fetch(
-        `https://esan-tesp-ds-paw.web.ua.pt/tesp-ds-g20/api-selenite/?endpoint=auth_login&method=POST`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        }
-      );
+      const response = await fetch(`${URL}auth_login&method=POST`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
       const data = await response.json();
 
       if (response.ok && data.token) {
         await globalLogin(data.token, data.user);
-        Alert.alert("Success", "Logged in!");
+        router.replace("/(tabs)");
       } else {
         Alert.alert("Login Failed", data.message || "Invalid credentials.");
       }
@@ -58,20 +59,20 @@ export default function login() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Login</Text>
+          <Text style={styles.title}>{i18n.t("login.title")}</Text>
         </View>
 
         <View style={styles.form}>
           <TextInput
             style={styles.input}
-            placeholder="Endereço de email"
+            placeholder={i18n.t("login.email")}
             keyboardType="email-address"
             value={email}
             onChangeText={setEmail}
           />
           <TextInput
             style={styles.input}
-            placeholder="Palavra-passe"
+            placeholder={i18n.t("login.password")}
             secureTextEntry
             value={password}
             onChangeText={setPassword}
@@ -79,12 +80,18 @@ export default function login() {
 
           <TouchableOpacity style={styles.button} onPress={handleLogin}>
             <Text style={styles.buttonText}>
-              {loading ? "A carregar..." : "Iniciar Sessão"}
+              {loading ? i18n.t("login.loading") : i18n.t("login.button")}
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.linkButton}>
-            <Text style={styles.linkText}>Não tem conta? Crie aqui.</Text>
+          <TouchableOpacity
+            style={styles.linkButton}
+            onPress={() => router.replace("/register")}
+          >
+            <Text style={styles.linkText}>
+              {i18n.t("login.register_text")}
+              {i18n.t("login.register_link")}
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

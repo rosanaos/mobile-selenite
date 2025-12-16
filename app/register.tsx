@@ -1,3 +1,6 @@
+import { i18n } from "@/utils/language/i18n";
+import { useLanguageStore } from "@/utils/language/languageState";
+import { router } from "expo-router";
 import React from "react";
 import {
   ScrollView,
@@ -10,64 +13,62 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function register() {
+  const { lang } = useLanguageStore();
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Crie a sua conta</Text>
-          <Text style={styles.subtitle}>
-            Junte-se à comunidade Selenite e partilhe o seu talento,
-            conhecimento e criatividade.
-          </Text>
+          <Text style={styles.title}>{i18n.t("register.title")}</Text>
+          <Text style={styles.subtitle}>{i18n.t("register.subtitle")}</Text>
         </View>
 
         <View style={styles.form}>
           <TextInput
             style={styles.input}
-            placeholder="Nome de utilizador"
+            placeholder={i18n.t("register.username")}
             placeholderTextColor="#aaa"
           />
           <TextInput
             style={styles.input}
-            placeholder="Endereço de e-mail"
+            placeholder={i18n.t("register.email")}
             placeholderTextColor="#aaa"
             keyboardType="email-address"
           />
           <TextInput
             style={styles.input}
-            placeholder="Palavra-passe"
+            placeholder={i18n.t("register.password")}
             placeholderTextColor="#aaa"
             secureTextEntry
           />
           <TextInput
             style={styles.input}
-            placeholder="Confirmar palavra-passe"
+            placeholder={i18n.t("register.confirm_password")}
             placeholderTextColor="#aaa"
             secureTextEntry
           />
 
           <View style={styles.dobSection}>
-            <Text style={styles.dobLabel}>Data de nascimento</Text>
+            <Text style={styles.dobLabel}>{i18n.t("register.birth")}</Text>
             <Text style={styles.dobDescription}>
-              Esta informação é privada e não será mostrada publicamente nem
-              usada para personalizar o conteúdo que vê.
+              {i18n.t("register.birth_sub")}
             </Text>
             <View style={styles.dobInputs}>
               <TextInput
                 style={styles.dobInput}
-                placeholder="Dia"
+                placeholder={i18n.t("register.day")}
                 placeholderTextColor="#aaa"
                 keyboardType="numeric"
               />
               <TextInput
                 style={styles.dobInput}
-                placeholder="Mês"
+                placeholder={i18n.t("register.month")}
                 placeholderTextColor="#aaa"
                 keyboardType="numeric"
               />
               <TextInput
                 style={styles.dobInput}
-                placeholder="Ano"
+                placeholder={i18n.t("register.year")}
                 placeholderTextColor="#aaa"
                 keyboardType="numeric"
               />
@@ -75,9 +76,13 @@ export default function register() {
           </View>
 
           <View style={styles.loginLinkContainer}>
-            <Text style={styles.dobDescription}>Já tem conta?</Text>
-            <TouchableOpacity>
-              <Text style={styles.linkText}>Inicie sessão aqui</Text>
+            <Text style={styles.dobDescription}>
+              {i18n.t("register.signin_text")}
+            </Text>
+            <TouchableOpacity onPress={() => router.replace("/login")}>
+              <Text style={styles.linkText}>
+                {i18n.t("register.signin_link")}
+              </Text>
             </TouchableOpacity>
           </View>
 
@@ -85,17 +90,8 @@ export default function register() {
             style={styles.button}
             onPress={() => console.log("Register Pressed")}
           >
-            <Text style={styles.buttonText}>Registar-se</Text>
+            <Text style={styles.buttonText}>{i18n.t("register.button")}</Text>
           </TouchableOpacity>
-
-          <View style={styles.themeButtons}>
-            <TouchableOpacity style={styles.smallButton}>
-              <Text style={styles.smallButtonText}>Escuro</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.smallButton}>
-              <Text style={styles.smallButtonText}>Português</Text>
-            </TouchableOpacity>
-          </View>
         </View>
       </ScrollView>
     </SafeAreaView>

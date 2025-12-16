@@ -1,10 +1,14 @@
+import { useLanguageStore } from "@/utils/language/languageState";
 import React from "react";
-import { Text, View } from "react-native";
+import { Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function notFound() {
+  const { lang } = useLanguageStore();
+
   return (
-    <View>
+    <SafeAreaView style={{ flex: 1 }}>
       <Text>+not-found</Text>
-    </View>
+    </SafeAreaView>
   );
 }

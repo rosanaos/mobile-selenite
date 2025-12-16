@@ -1,0 +1,116 @@
+{
+  "base": {
+    "username": "User",
+    "avatar_alt": "Profile image",
+    "background_alt": "Background image",
+    "search_alt": "Search animation"
+  },
+  "login": {
+    "page_title": "Login",
+    "title": "Access your account",
+    "subtitle": "Log in to Selenite and continue your journey of sharing and creativity.",
+    "email": "Email",
+    "password": "Password",
+    "button": "Login",
+    "loading": "Loading...",
+    "register_text": "Don't have an account yet?",
+    "register_link": "Create your account"
+  },
+  "register": {
+    "page_title": "Create account",
+    "title": "Sign up to Selenite",
+    "subtitle": "Join the community and share your talent, knowledge, and creativity.",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "birth": "Date of birth",
+    "birth_sub": "This information is private and will not be shown publicly or used to personalize content.",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "button": "Register",
+    "signin_text": "Already have an account?",
+    "signin_link": "Sign in"
+  },
+  "navbar": {
+    "home": "Home",
+    "username": "User",
+    "conversation": "Messages",
+    "notification": "Notifications",
+    "definition": "Settings",
+    "profile": "Profile",
+    "signout": "Sign out"
+  },
+  "home": {
+    "add_post": "New post",
+    "page_title": "Home",
+    "view_all": "All",
+    "view_communities": "Communities",
+    "view_search": "Explore"
+  },
+  "profile": {
+    "page_title": "Profile",
+    "follows": "Followers",
+    "view_all": "Posts",
+    "view_communities": "Communities",
+    "view_likes": "Favorites"
+  },
+  "notifications": {
+    "page_title": "Notifications"
+  },
+  "conversations": {
+    "page_title": "Messages"
+  },
+  "definitions": {
+    "page_title": "Settings",
+    "language": {
+      "name": "Portuguese",
+      "title": "Language",
+      "sub_title": "Choose the application language."
+    },
+    "theme": {
+      "title": "Theme",
+      "sub_title": "Switch between light and dark mode.",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "create_post": {
+    "title": "New post",
+    "exclusive_options": {
+      "0": "Non-exclusive post",
+      "1": "Exclusive post"
+    },
+    "textarea": "Write something...",
+    "file_input": "Upload image",
+    "submit": "Publish"
+  },
+  "create_community": {
+    "title": "Create community",
+    "description": "Here you can create your communities",
+    "name": {
+      "title": "Community name",
+      "description": "Enter the community name"
+    },
+    "avatar": {
+      "title": "Profile image",
+      "description": "Upload the profile image"
+    },
+    "background": {
+      "title": "Background image",
+      "description": "Upload the background image"
+    },
+    "submit": "Create"
+  },
+  "post": {
+    "avatar": "Profile image",
+    "text": "Post content",
+    "image": "Post image"
+  },
+  "post_visualizer": {
+    "write": "Write a comment...",
+    "send": "Send",
+    "no_comments": "No comments yet"
+  }
+}

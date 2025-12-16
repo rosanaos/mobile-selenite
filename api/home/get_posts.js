@@ -1,10 +1,8 @@
-import { getToken } from "./../../utils/auth/tokenStorage.js";
+import { URL } from "@/config";
 
-async function getAll() {
-  const token = getToken();
-
+export async function getAllPosts(token) {
   try {
-    const response = await fetch(`${URL}?endpoint=posts&method=GET`, {
+    const response = await fetch(`${URL}posts&method=GET`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -18,7 +16,7 @@ async function getAll() {
       throw new Error(posts.error || "Failed to fetch posts");
     }
 
-    return posts
+    return posts;
   } catch (err) {
     console.error("Error loading posts:", err);
   }
