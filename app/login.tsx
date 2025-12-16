@@ -30,7 +30,7 @@ export default function login() {
 
     try {
       const response = await fetch(
-        `https://esan-tesp-ds-paw.web.ua.pt/tesp-ds-g20/api-selenite?endpoint=auth_login`,
+        `https://esan-tesp-ds-paw.web.ua.pt/tesp-ds-g20/api-selenite/?endpoint=auth_login&method=POST`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -38,13 +38,7 @@ export default function login() {
         }
       );
 
-      console.log("Response Status: ", response.status);
-
       const data = await response.json();
-
-      console.log("got here");
-      console.log(email, password);
-      console.log(data);
 
       if (response.ok && data.token) {
         await globalLogin(data.token, data.user);
