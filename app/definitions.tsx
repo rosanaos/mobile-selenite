@@ -28,23 +28,25 @@ export default function Definitions() {
   return (
     <View style={styles.safeArea}>
       <StatusBar style={isDark ? "light" : "dark"} />
-      <Text style={styles.header}>{i18n.t("definitions.page_title")}</Text>
+      <Text style={styles.header}>
+        {i18n.t("definitions.page_title", { locale: lang })}
+      </Text>
 
       <View style={styles.container}>
         <View style={styles.item}>
           <View>
             <Text style={styles.label}>
-              {i18n.t("definitions.theme.title")}
+              {i18n.t("definitions.theme.title", { locale: lang })}
             </Text>
             <Text style={styles.labelSecondary}>
-              {i18n.t("definitions.theme.sub_title")}
+              {i18n.t("definitions.theme.sub_title", { locale: lang })}
             </Text>
           </View>
           <TouchableOpacity onPress={toggleTheme} style={styles.button}>
             <Text style={styles.text}>
               {isDark
-                ? i18n.t("definitions.theme.light")
-                : i18n.t("definitions.theme.dark")}
+                ? i18n.t("definitions.theme.light", { locale: lang })
+                : i18n.t("definitions.theme.dark", { locale: lang })}
             </Text>
           </TouchableOpacity>
         </View>
@@ -54,16 +56,16 @@ export default function Definitions() {
         <View style={styles.itemDropdown}>
           <View>
             <Text style={styles.label}>
-              {i18n.t("definitions.language.title")}
+              {i18n.t("definitions.language.title", { locale: lang })}
             </Text>
             <Text style={styles.labelSecondary}>
-              {i18n.t("definitions.language.sub_title")}
+              {i18n.t("definitions.language.sub_title", { locale: lang })}
             </Text>
           </View>
 
           <View style={styles.pickerContainer}>
             <Picker
-              selectedValue={i18n.locale}
+              selectedValue={lang}
               onValueChange={(itemValue) => setLang(itemValue)}
               style={styles.picker}
               dropdownIconColor={colors.text}
@@ -82,7 +84,9 @@ export default function Definitions() {
         <Separator />
 
         <TouchableOpacity onPress={handleLogout} style={styles.signout}>
-          <Text style={styles.text}>{i18n.t("definitions.signout")}</Text>
+          <Text style={styles.text}>
+            {i18n.t("definitions.signout", { locale: lang })}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

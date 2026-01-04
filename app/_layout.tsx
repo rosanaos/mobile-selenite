@@ -1,5 +1,7 @@
 import { useThemeStore } from "@/theme/themeStore";
 import { useAuthStore } from "@/utils/auth/useAuthStore";
+import { i18n } from "@/utils/language/i18n";
+import { useLanguageStore } from "@/utils/language/languageState";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -18,6 +20,11 @@ export default function RootLayout() {
 
     const { mode, setTheme } = useThemeStore.getState();
     setTheme(mode);
+
+    const currentLang = useLanguageStore.getState().lang;
+    if (currentLang) {
+      i18n.locale = currentLang;
+    }
   }, []);
 
   const [fontsLoaded] = useFonts({

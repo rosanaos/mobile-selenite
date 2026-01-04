@@ -12,14 +12,19 @@ export const useLanguageStore = create<LanguageState>()(
   persist(
     (set) => ({
       lang: i18n.locale,
-      setLang: (lang) => {
-        i18n.locale = lang;
-        set({ lang });
+      setLang: (newLang) => {
+        i18n.locale = newLang;
+        set({ lang: newLang });
       },
     }),
     {
       name: "language-storage",
       storage: createJSONStorage(() => AsyncStorage),
+      onRehydrateStorage: () => (state) => {
+        if (state?.lang) {
+          i18n.locale = state.lang;
+        }
+      },
     }
   )
 );
