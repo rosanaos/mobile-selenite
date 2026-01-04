@@ -7,8 +7,12 @@ export async function handleRegistration(payload: {
   password: string | null;
   birth: string | null;
 }): Promise<[]> {
+  if (!payload.name || !payload.email || !payload.password) {
+    throw new Error("Email and password are required");
+  }
+
   try {
-    const res: Response = await fetch(`${URL}register&method=POST`, {
+    const res: Response = await fetch(`${URL}auth_register&method=POST`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
