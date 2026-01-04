@@ -1,56 +1,95 @@
 import { ThemeColors } from "@/theme/colors";
 import { StyleSheet } from "react-native";
+import { EdgeInsets } from "react-native-safe-area-context";
 
-export const createStyles = (colors: ThemeColors) =>
+export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
-      backgroundColor: colors.plainBackground,
+      paddingTop: insets.top,
+      paddingBottom: insets.bottom,
+      paddingHorizontal: 16,
+      backgroundColor: colors.background,
+      color: colors.text,
     },
-    container: {
-      flexGrow: 1,
-      padding: 20,
+    scrollView: {
+      flex: 1,
+      alignContent: "center",
       justifyContent: "center",
+      gap: 16,
     },
     header: {
-      alignItems: "center",
-      marginBottom: 40,
-    },
-    title: {
-      fontSize: 28,
+      fontSize: 24,
       fontWeight: "bold",
       color: colors.text,
     },
-    form: {
-      paddingHorizontal: 10,
+    label: {
+      fontSize: 16,
+      color: colors.text,
+      fontWeight: "bold",
+    },
+    labelSecondary: {
+      color: colors.textPlaceholder,
     },
     input: {
-      marginBottom: 15,
-      paddingHorizontal: 10,
-      height: 50,
-      backgroundColor: colors.backgroundSecondary,
-      borderColor: colors.border,
+      padding: 16,
       borderWidth: 1,
+      borderColor: colors.borderSecondary,
       borderRadius: 8,
-    },
-    button: {
-      padding: 15,
       backgroundColor: colors.backgroundSecondary,
-      marginTop: 30,
-      borderRadius: 8,
+      color: colors.text,
+      overflow: "hidden",
+    },
+    itemDropdown: {
+      paddingHorizontal: 16,
+      flexDirection: "column",
+      gap: 8,
+    },
+    pickerContainer: {
+      minWidth: 140,
       alignItems: "center",
       justifyContent: "center",
+      borderWidth: 1,
+      borderColor: colors.borderSecondary,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      overflow: "hidden",
     },
-    buttonText: {
-      fontSize: 18,
-      textAlign: "center",
+    picker: {
+      width: "100%",
+      color: colors.text,
     },
-    linkButton: {
+    signin: {
+      padding: 16,
+      justifyContent: "center",
       alignItems: "center",
-      marginTop: 20,
+      borderWidth: 1,
+      borderColor: colors.success,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      overflow: "hidden",
     },
-    linkText: {
-      textAlign: "center",
-      textDecorationLine: "underline",
+    item: {
+      height: 50,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+    },
+    button: {
+      padding: 16,
+      height: "100%",
+      alignItems: "center",
+      justifyContent: "center",
+      borderWidth: 1,
+      borderColor: colors.borderSecondary,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      overflow: "hidden",
+    },
+    text: {
+      color: colors.text,
+    },
+    link: {
+      color: colors.success,
     },
   });
