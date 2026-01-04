@@ -1,9 +1,10 @@
 import { handleLogin } from "@/api/auth/auth_login";
-import { styles } from "@/styles/login_styles";
+import { createStyles } from "@/styles/loginStyles";
+import { useTheme } from "@/theme/useTheme";
 import { useAuthStore } from "@/utils/auth/useAuthStore";
 import { i18n } from "@/utils/language/i18n";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Alert,
   ScrollView,
@@ -21,6 +22,8 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
 
   const globalLogin = useAuthStore((state) => state.login);
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   const onLogin = async () => {
     setLoading(true);
@@ -28,7 +31,7 @@ export default function Login() {
 
     try {
       const data = await handleLogin({ email, password });
-      console.log(data);
+
       await globalLogin(data.token, data.user);
       router.replace("/(tabs)");
     } catch (err) {

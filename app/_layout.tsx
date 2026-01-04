@@ -1,3 +1,4 @@
+import { useThemeStore } from "@/theme/themeStore";
 import { useAuthStore } from "@/utils/auth/useAuthStore";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
@@ -14,6 +15,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     initializeAuth();
+
+    const { mode, setTheme } = useThemeStore.getState();
+    setTheme(mode);
   }, []);
 
   const [fontsLoaded] = useFonts({
@@ -37,7 +41,7 @@ export default function RootLayout() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={token}>
+      <Stack.Protected guard={!!token}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="definitions" />
         <Stack.Screen name="create_post" />

@@ -1,13 +1,24 @@
+import Separator from "@/components/separator";
+import { createStyles } from "@/styles/definitionStyles";
+import { useTheme } from "@/theme/useTheme";
 import { useAuthStore } from "@/utils/auth/useAuthStore";
 import { availableLanguages, i18n } from "@/utils/language/i18n";
 import { useLanguageStore } from "@/utils/language/languageState";
+import { Picker } from "@react-native-picker/picker";
 import { router } from "expo-router";
-import { Button, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import { useMemo } from "react";
+import { Text, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Definitions() {
   const { lang, setLang } = useLanguageStore();
+
   const logout = useAuthStore((s) => s.logout);
+
+  const { colors, toggleTheme, isDark } = useTheme();
+  const insets = useSafeAreaInsets();
+  const styles = useMemo(() => createStyles(colors, insets), [colors, insets]);
 
   const handleLogout = async () => {
     await logout();
@@ -15,16 +26,65 @@ export default function Definitions() {
   };
 
   return (
-    <SafeAreaView style={{ padding: 20, flex: 1 }}>
-      <Text>{i18n.t("definitions.page_title")}</Text>
-      <Button title={i18n.t("navbar.signout")} onPress={handleLogout} />
+    <View style={styles.safeArea}>
+      <StatusBar style={isDark ? "light" : "dark"} />
+      <Text style={styles.header}>{i18n.t("definitions.page_title")}</Text>
 
-      <View style={{ marginTop: 20 }}>
-        <Text>{i18n.t("definitions.language.title")}</Text>
-        {availableLanguages.map((l) => (
-          <Button key={l} title={l.toUpperCase()} onPress={() => setLang(l)} />
-        ))}
+      <View style={styles.container}>
+        <View style={styles.item}>
+          <View>
+            <Text style={styles.label}>
+              {i18n.t("definitions.theme.title")}
+            </Text>
+            <Text style={styles.labelSecondary}>
+              {i18n.t("definitions.theme.sub_title")}
+            </Text>
+          </View>
+          <TouchableOpacity onPress={toggleTheme} style={styles.button}>
+            <Text style={styles.text}>
+              {isDark
+                ? i18n.t("definitions.theme.light")
+                : i18n.t("definitions.theme.dark")}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <Separator />
+
+        <View style={styles.itemDropdown}>
+          <View>
+            <Text style={styles.label}>
+              {i18n.t("definitions.language.title")}
+            </Text>
+            <Text style={styles.labelSecondary}>
+              {i18n.t("definitions.language.sub_title")}
+            </Text>
+          </View>
+
+          <View style={styles.pickerContainer}>
+            <Picker
+              selectedValue={i18n.locale}
+              onValueChange={(itemValue) => setLang(itemValue)}
+              style={styles.picker}
+              dropdownIconColor={colors.text}
+            >
+              {availableLanguages.map((l) => (
+                <Picker.Item
+                  key={l}
+                  label={i18n.t("definitions.language.name", { locale: l })}
+                  value={l}
+                />
+              ))}
+            </Picker>
+          </View>
+        </View>
+
+        <Separator />
+
+        <TouchableOpacity onPress={handleLogout} style={styles.signout}>
+          <Text style={styles.text}>{i18n.t("definitions.signout")}</Text>
+        </TouchableOpacity>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
