@@ -19,7 +19,7 @@ export const useLanguageStore = create<LanguageState>()(
     }),
     {
       name: "language-storage",
-      storage: createJSONStorage(() => AsyncStorage), // 👈 adapta AsyncStorage
+      storage: createJSONStorage(() => AsyncStorage),
     }
   )
 );

@@ -1,4 +1,4 @@
-import { PostType } from "@/utils/types";
+import { PostType } from "@/utils/interfaces";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";

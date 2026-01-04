@@ -1,0 +1,212 @@
+{
+  "base": {
+    "username": "ユーザー",
+    "avatar": "/public/global/img/avatar.svg",
+    "avatar_alt": "プロフィール画像",
+    "background": "/public/global/img/background.svg",
+    "background_alt": "背景画像",
+    "search": "/public/global/img/search.gif",
+    "search_alt": "検索アニメーション",
+    "anywhere": "これ以上はありません"
+  },
+  "login": {
+    "page_title": "ログイン",
+    "title": "アカウントにアクセス",
+    "subtitle": "Selenite にログインして、共有と創造の旅を続けましょう。",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "button": "ログイン",
+    "register_text": "アカウントをお持ちではありませんか？",
+    "register_link": "アカウントを作成"
+  },
+  "register": {
+    "page_title": "アカウント作成",
+    "title": "Selenite に参加",
+    "subtitle": "コミュニティに参加して、あなたの才能・知識・創造性を共有しましょう。",
+    "username": "ユーザー名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirm_password": "パスワード確認",
+    "birth": "生年月日",
+    "birth_sub": "この情報は非公開であり、公開されたり、コンテンツのパーソナライズに使用されることはありません。",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "button": "登録",
+    "signin_text": "すでにアカウントをお持ちですか？",
+    "signin_link": "ログイン"
+  },
+  "navbar": {
+    "home": "ホーム",
+    "username": "ユーザー",
+    "conversation": "メッセージ",
+    "notification": "通知",
+    "definition": "設定",
+    "add_post": "新規投稿"
+  },
+  "home": {
+    "page_title": "ホーム",
+    "view_all": "すべて",
+    "view_communities": "コミュニティ",
+    "view_search": "探索"
+  },
+  "profile": {
+    "page_title": "プロフィール",
+    "follows": "フォロワー",
+    "view_all": "投稿",
+    "view_communities": "コミュニティ",
+    "view_likes": "お気に入り"
+  },
+  "notifications": {
+    "page_title": "通知",
+    "community": {
+      "title": "コミュニティの新しい通知 ",
+      "subtitle": "通知をクリックしてコミュニティへ移動します。"
+    },
+    "user": {
+      "title": "ユーザーからの新しい通知 ",
+      "subtitle": "通知をクリックしてプロフィールへ移動します。"
+    }
+  },
+  "conversations": {
+    "page_title": "メッセージ",
+    "sub_title": "コミュニティチャット",
+    "conversation": {
+      "none": "まだ会話がありません。",
+      "end": "会話の最後まで到達しました。"
+    },
+    "image": {
+      "send": "画像を送信しました。",
+      "button": "画像"
+    },
+    "message": "メッセージを入力...",
+    "send": "送信",
+    "back": "戻る"
+  },
+  "definitions": {
+    "page_title": "設定",
+    "language": {
+      "name": "日本語",
+      "title": "言語",
+      "sub_title": "アプリの言語を選択してください。"
+    },
+    "theme": {
+      "title": "テーマ",
+      "sub_title": "ライトモードまたはダークモードを選択してください。",
+      "light": "ライト",
+      "dark": "ダーク"
+    },
+    "profile": {
+      "title": "プロフィール変更",
+      "sub_title": "プロフィール情報を編集するにはクリックしてください。",
+      "name": {
+        "title": "名前を変更",
+        "sub_title": "プロフィール名を更新します。",
+        "input": "ここに入力...",
+        "send": "保存",
+        "success": "名前が正常に更新されました。"
+      },
+      "avatar": {
+        "title": "アバターを変更",
+        "sub_title": "プロフィール画像を更新します。",
+        "input": "画像を選択",
+        "send": "保存",
+        "success": "アバターが正常に更新されました。"
+      },
+      "background": {
+        "title": "背景を変更",
+        "sub_title": "背景画像を更新します。",
+        "input": "画像を選択",
+        "send": "保存",
+        "success": "背景が正常に更新されました。"
+      }
+    },
+    "signout": "ログアウト"
+  },
+  "create_post": {
+    "exclusive_options": {
+      "0": "通常の投稿",
+      "1": "限定投稿"
+    },
+    "textarea": "何か書いてください...",
+    "file_input": "画像をアップロード",
+    "submit": "投稿"
+  },
+  "create_community": {
+    "title": "コミュニティ作成",
+    "description": "ここでコミュニティを作成できます。",
+    "name": {
+      "title": "コミュニティ名",
+      "description": "コミュニティ名を入力してください。"
+    },
+    "avatar": {
+      "title": "プロフィール画像",
+      "description": "プロフィール画像をアップロードしてください。"
+    },
+    "background": {
+      "title": "背景画像",
+      "description": "背景画像をアップロードしてください。"
+    },
+    "submit": "作成"
+  },
+  "post": {
+    "avatar": "プロフィール画像",
+    "text": "投稿内容",
+    "image": "投稿画像"
+  },
+  "post_visualizer": {
+    "write": "コメントを書く...",
+    "send": "送信",
+    "no_comments": "まだコメントはありません"
+  },
+  "warnings": {
+    "auth": {
+      "login": "ログインできません。",
+      "logout": "ログアウトできません。",
+      "verify": "認証を確認できません。",
+      "register": "登録を完了できません。"
+    },
+    "post": {
+      "create": "投稿を作成できません。"
+    },
+    "comment": {
+      "create": "コメントを作成できません。",
+      "get": "コメントを取得できません。",
+      "likes_handler": "いいねを処理できません。"
+    },
+    "definitions": {
+      "name": "名前を変更できません。",
+      "avatar": "アバターを変更できません。",
+      "background": "背景を変更できません。",
+      "main": "設定を読み込めません。"
+    },
+    "home": {
+      "get_communities": "コミュニティを取得できません。",
+      "get_posts": "ホームフィードを読み込めません。"
+    },
+    "notifications": {
+      "get": "通知を読み込めません。"
+    },
+    "profile": {
+      "user_info": "ユーザー情報を取得できません。",
+      "user_posts": "ユーザーの投稿を取得できません。",
+      "community_info": "コミュニティ情報を取得できません。",
+      "community_posts": "コミュニティ投稿を取得できません。",
+      "create_community": "コミュニティを作成できません。",
+      "membership": "メンバーシップを確認できません。",
+      "members": "コミュニティメンバーを取得できません。",
+      "follow": {
+        "to_follow": "ユーザーまたはコミュニティをフォローできません。",
+        "following": "フォロー状態を確認できません。",
+        "num_follow": "フォロワー数を取得できません。"
+      }
+    },
+    "conversations": {
+      "conversations": "会話を読み込めません。",
+      "messages": "メッセージを読み込めません。",
+      "send_message": "メッセージを送信できません。",
+      "reload": "新しいメッセージを確認できません。"
+    },
+    "image": "画像が大きすぎます（最大 500KB）。"
+  }
+}

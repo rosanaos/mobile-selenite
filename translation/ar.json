@@ -1,0 +1,212 @@
+{
+  "base": {
+    "username": "المستخدم",
+    "avatar": "/public/global/img/avatar.svg",
+    "avatar_alt": "صورة الملف الشخصي",
+    "background": "/public/global/img/background.svg",
+    "background_alt": "صورة الخلفية",
+    "search": "/public/global/img/search.gif",
+    "search_alt": "رسوم متحركة للبحث",
+    "anywhere": "لقد وصلت إلى النهاية"
+  },
+  "login": {
+    "page_title": "تسجيل الدخول",
+    "title": "الوصول إلى حسابك",
+    "subtitle": "سجّل الدخول إلى Selenite وواصل رحلتك في المشاركة والإبداع.",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "button": "تسجيل الدخول",
+    "register_text": "ليس لديك حساب؟",
+    "register_link": "إنشاء حساب"
+  },
+  "register": {
+    "page_title": "إنشاء حساب",
+    "title": "انضم إلى Selenite",
+    "subtitle": "انضم إلى المجتمع وشارك موهبتك ومعرفتك وإبداعك.",
+    "username": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "birth": "تاريخ الميلاد",
+    "birth_sub": "هذه المعلومات خاصة ولن تظهر للعامة أو تُستخدم لتخصيص المحتوى.",
+    "day": "اليوم",
+    "month": "الشهر",
+    "year": "السنة",
+    "button": "تسجيل",
+    "signin_text": "هل لديك حساب بالفعل؟",
+    "signin_link": "تسجيل الدخول"
+  },
+  "navbar": {
+    "home": "الرئيسية",
+    "username": "المستخدم",
+    "conversation": "الرسائل",
+    "notification": "الإشعارات",
+    "definition": "الإعدادات",
+    "add_post": "منشور جديد"
+  },
+  "home": {
+    "page_title": "الرئيسية",
+    "view_all": "الكل",
+    "view_communities": "المجتمعات",
+    "view_search": "استكشاف"
+  },
+  "profile": {
+    "page_title": "الملف الشخصي",
+    "follows": "المتابعون",
+    "view_all": "المنشورات",
+    "view_communities": "المجتمعات",
+    "view_likes": "المفضلة"
+  },
+  "notifications": {
+    "page_title": "الإشعارات",
+    "community": {
+      "title": "إشعار جديد في المجتمع ",
+      "subtitle": "اضغط على الإشعار للانتقال إلى المجتمع."
+    },
+    "user": {
+      "title": "إشعار جديد من المستخدم ",
+      "subtitle": "اضغط على الإشعار للانتقال إلى الملف الشخصي."
+    }
+  },
+  "conversations": {
+    "page_title": "الرسائل",
+    "sub_title": "دردشة المجتمع",
+    "conversation": {
+      "none": "ليس لديك أي محادثات بعد.",
+      "end": "لقد وصلت إلى نهاية المحادثات."
+    },
+    "image": {
+      "send": "أرسل صورة.",
+      "button": "صورة"
+    },
+    "message": "اكتب رسالة...",
+    "send": "إرسال",
+    "back": "رجوع"
+  },
+  "definitions": {
+    "page_title": "الإعدادات",
+    "language": {
+      "name": "العربية",
+      "title": "اللغة",
+      "sub_title": "اختر لغة التطبيق."
+    },
+    "theme": {
+      "title": "السمة",
+      "sub_title": "اختر الوضع الفاتح أو الداكن.",
+      "light": "فاتح",
+      "dark": "داكن"
+    },
+    "profile": {
+      "title": "تعديل الملف الشخصي",
+      "sub_title": "اضغط لتعديل معلومات ملفك الشخصي.",
+      "name": {
+        "title": "تغيير الاسم",
+        "sub_title": "قم بتحديث اسم ملفك الشخصي.",
+        "input": "اكتب هنا...",
+        "send": "حفظ",
+        "success": "تم تحديث الاسم بنجاح."
+      },
+      "avatar": {
+        "title": "تغيير الصورة",
+        "sub_title": "قم بتحديث صورة ملفك الشخصي.",
+        "input": "اختر صورة",
+        "send": "حفظ",
+        "success": "تم تحديث الصورة بنجاح."
+      },
+      "background": {
+        "title": "تغيير الخلفية",
+        "sub_title": "قم بتحديث صورة الخلفية.",
+        "input": "اختر صورة",
+        "send": "حفظ",
+        "success": "تم تحديث الخلفية بنجاح."
+      }
+    },
+    "signout": "تسجيل الخروج"
+  },
+  "create_post": {
+    "exclusive_options": {
+      "0": "منشور عادي",
+      "1": "منشور حصري"
+    },
+    "textarea": "اكتب شيئًا...",
+    "file_input": "رفع صورة",
+    "submit": "نشر"
+  },
+  "create_community": {
+    "title": "إنشاء مجتمع",
+    "description": "قم بإنشاء مجتمعاتك هنا.",
+    "name": {
+      "title": "اسم المجتمع",
+      "description": "أدخل اسم المجتمع."
+    },
+    "avatar": {
+      "title": "صورة الملف الشخصي",
+      "description": "قم برفع صورة الملف الشخصي."
+    },
+    "background": {
+      "title": "صورة الخلفية",
+      "description": "قم برفع صورة الخلفية."
+    },
+    "submit": "إنشاء"
+  },
+  "post": {
+    "avatar": "صورة الملف الشخصي",
+    "text": "محتوى المنشور",
+    "image": "صورة المنشور"
+  },
+  "post_visualizer": {
+    "write": "اكتب تعليقًا...",
+    "send": "إرسال",
+    "no_comments": "لا توجد تعليقات بعد"
+  },
+  "warnings": {
+    "auth": {
+      "login": "تعذر تسجيل الدخول.",
+      "logout": "تعذر تسجيل الخروج.",
+      "verify": "تعذر التحقق من الهوية.",
+      "register": "تعذر إكمال التسجيل."
+    },
+    "post": {
+      "create": "تعذر إنشاء المنشور."
+    },
+    "comment": {
+      "create": "تعذر إنشاء التعليق.",
+      "get": "تعذر جلب التعليقات.",
+      "likes_handler": "تعذر معالجة الإعجابات."
+    },
+    "definitions": {
+      "name": "تعذر تغيير الاسم.",
+      "avatar": "تعذر تغيير الصورة.",
+      "background": "تعذر تغيير الخلفية.",
+      "main": "تعذر تحميل الإعدادات."
+    },
+    "home": {
+      "get_communities": "تعذر جلب المجتمعات.",
+      "get_posts": "تعذر تحميل الصفحة الرئيسية."
+    },
+    "notifications": {
+      "get": "تعذر تحميل الإشعارات."
+    },
+    "profile": {
+      "user_info": "تعذر جلب معلومات المستخدم.",
+      "user_posts": "تعذر جلب منشورات المستخدم.",
+      "community_info": "تعذر جلب معلومات المجتمع.",
+      "community_posts": "تعذر جلب منشورات المجتمع.",
+      "create_community": "تعذر إنشاء المجتمع.",
+      "membership": "تعذر التحقق من العضوية.",
+      "members": "تعذر جلب أعضاء المجتمع.",
+      "follow": {
+        "to_follow": "تعذر متابعة المستخدم أو المجتمع.",
+        "following": "تعذر التحقق من حالة المتابعة.",
+        "num_follow": "تعذر جلب عدد المتابعين."
+      }
+    },
+    "conversations": {
+      "conversations": "تعذر تحميل محادثاتك.",
+      "messages": "تعذر تحميل الرسائل.",
+      "send_message": "تعذر إرسال الرسالة.",
+      "reload": "تعذر التحقق من الرسائل الجديدة."
+    },
+    "image": "الصورة كبيرة جدًا (الحد الأقصى 500KB)."
+  }
+}

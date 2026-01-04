@@ -1,4 +1,12 @@
-export type PostType = {
+export interface LoginResponse {
+  token: string;
+  user: {
+    user_id: number;
+    name: string;
+  };
+}
+
+export interface Post {
   post_id: number;
   author_id: number;
   community_id: number | null;
@@ -13,4 +21,4 @@ export type PostType = {
   name: string;
   avatar: string | null;
   avatar_mime: string | null;
-};
+}

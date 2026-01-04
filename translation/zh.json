@@ -1,0 +1,212 @@
+{
+  "base": {
+    "username": "用户",
+    "avatar": "/public/global/img/avatar.svg",
+    "avatar_alt": "头像",
+    "background": "/public/global/img/background.svg",
+    "background_alt": "背景图片",
+    "search": "/public/global/img/search.gif",
+    "search_alt": "搜索动画",
+    "anywhere": "你已到达末尾"
+  },
+  "login": {
+    "page_title": "登录",
+    "title": "访问您的账户",
+    "subtitle": "登录 Selenite，继续您的分享与创作之旅。",
+    "email": "电子邮箱",
+    "password": "密码",
+    "button": "登录",
+    "register_text": "还没有账户？",
+    "register_link": "创建账户"
+  },
+  "register": {
+    "page_title": "创建账户",
+    "title": "加入 Selenite",
+    "subtitle": "加入社区，分享您的才华、知识与创造力。",
+    "username": "用户名",
+    "email": "电子邮箱",
+    "password": "密码",
+    "confirm_password": "确认密码",
+    "birth": "出生日期",
+    "birth_sub": "此信息为私人内容，不会公开显示，也不会用于个性化推荐。",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "button": "注册",
+    "signin_text": "已有账户？",
+    "signin_link": "登录"
+  },
+  "navbar": {
+    "home": "首页",
+    "username": "用户",
+    "conversation": "消息",
+    "notification": "通知",
+    "definition": "设置",
+    "add_post": "新帖子"
+  },
+  "home": {
+    "page_title": "首页",
+    "view_all": "全部",
+    "view_communities": "社区",
+    "view_search": "探索"
+  },
+  "profile": {
+    "page_title": "个人资料",
+    "follows": "关注者",
+    "view_all": "帖子",
+    "view_communities": "社区",
+    "view_likes": "收藏"
+  },
+  "notifications": {
+    "page_title": "通知",
+    "community": {
+      "title": "社区的新通知 ",
+      "subtitle": "点击通知前往社区。"
+    },
+    "user": {
+      "title": "来自用户的新通知 ",
+      "subtitle": "点击通知前往个人资料。"
+    }
+  },
+  "conversations": {
+    "page_title": "消息",
+    "sub_title": "社区聊天",
+    "conversation": {
+      "none": "你还没有任何对话。",
+      "end": "你已到达对话末尾。"
+    },
+    "image": {
+      "send": "发送了一张图片。",
+      "button": "图片"
+    },
+    "message": "写一条消息...",
+    "send": "发送",
+    "back": "返回"
+  },
+  "definitions": {
+    "page_title": "设置",
+    "language": {
+      "name": "中文",
+      "title": "语言",
+      "sub_title": "选择应用程序语言。"
+    },
+    "theme": {
+      "title": "主题",
+      "sub_title": "选择浅色或深色模式。",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "profile": {
+      "title": "个人资料更改",
+      "sub_title": "点击编辑您的个人资料信息。",
+      "name": {
+        "title": "修改名称",
+        "sub_title": "更新您的个人资料名称。",
+        "input": "在此输入...",
+        "send": "保存",
+        "success": "名称更新成功。"
+      },
+      "avatar": {
+        "title": "修改头像",
+        "sub_title": "更新您的头像图片。",
+        "input": "选择图片",
+        "send": "保存",
+        "success": "头像更新成功。"
+      },
+      "background": {
+        "title": "修改背景",
+        "sub_title": "更新您的背景图片。",
+        "input": "选择图片",
+        "send": "保存",
+        "success": "背景更新成功。"
+      }
+    },
+    "signout": "退出登录"
+  },
+  "create_post": {
+    "exclusive_options": {
+      "0": "非独家帖子",
+      "1": "独家帖子"
+    },
+    "textarea": "写点什么...",
+    "file_input": "上传图片",
+    "submit": "发布"
+  },
+  "create_community": {
+    "title": "创建社区",
+    "description": "在这里创建您的社区。",
+    "name": {
+      "title": "社区名称",
+      "description": "输入社区名称。"
+    },
+    "avatar": {
+      "title": "头像图片",
+      "description": "上传头像图片。"
+    },
+    "background": {
+      "title": "背景图片",
+      "description": "上传背景图片。"
+    },
+    "submit": "创建"
+  },
+  "post": {
+    "avatar": "头像",
+    "text": "帖子内容",
+    "image": "帖子图片"
+  },
+  "post_visualizer": {
+    "write": "写评论...",
+    "send": "发送",
+    "no_comments": "暂无评论"
+  },
+  "warnings": {
+    "auth": {
+      "login": "无法登录。",
+      "logout": "无法登出。",
+      "verify": "无法验证身份。",
+      "register": "无法完成注册。"
+    },
+    "post": {
+      "create": "无法创建帖子。"
+    },
+    "comment": {
+      "create": "无法创建评论。",
+      "get": "无法获取评论。",
+      "likes_handler": "无法处理点赞。"
+    },
+    "definitions": {
+      "name": "无法修改名称。",
+      "avatar": "无法修改头像。",
+      "background": "无法修改背景。",
+      "main": "无法加载设置。"
+    },
+    "home": {
+      "get_communities": "无法获取社区。",
+      "get_posts": "无法加载首页内容。"
+    },
+    "notifications": {
+      "get": "无法加载通知。"
+    },
+    "profile": {
+      "user_info": "无法获取用户信息。",
+      "user_posts": "无法获取用户帖子。",
+      "community_info": "无法获取社区信息。",
+      "community_posts": "无法获取社区帖子。",
+      "create_community": "无法创建社区。",
+      "membership": "无法验证社区成员身份。",
+      "members": "无法获取社区成员。",
+      "follow": {
+        "to_follow": "无法关注该用户或社区。",
+        "following": "无法检查关注状态。",
+        "num_follow": "无法获取关注者数量。"
+      }
+    },
+    "conversations": {
+      "conversations": "无法加载您的对话。",
+      "messages": "无法加载消息。",
+      "send_message": "无法发送消息。",
+      "reload": "无法检查新消息。"
+    },
+    "image": "图片过大（最大 500KB）。"
+  }
+}

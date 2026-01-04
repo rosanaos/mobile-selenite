@@ -4,10 +4,10 @@ import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { PostType } from "../../utils/interfaces";
 import { getAllPosts } from "./../../api/home/get_posts";
 import Post from "./../../components/posts/post";
 import { useAuthStore } from "./../../utils/auth/useAuthStore";
-import { PostType } from "./../../utils/types";
 
 export default function Index() {
   const [postsData, setPostsData] = useState<PostType[]>([]);

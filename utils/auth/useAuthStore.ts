@@ -1,9 +1,23 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import { deleteToken, getToken, saveToken } from "./tokenStorage";
 
-export const useAuthStore = create(
+interface UserProfile {
+  user_id: number;
+  name: string;
+}
+
+interface AuthState {
+  token: string | null;
+  userProfile: UserProfile | null;
+  isLoading: boolean;
+  initializeAuth: () => Promise<void>;
+  login: (token: string, userData: UserProfile) => Promise<void>;
+  logout: () => Promise<void>;
+}
+
+export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       token: null,
@@ -21,7 +35,7 @@ export const useAuthStore = create(
         }
       },
 
-      login: async (token, userData) => {
+      login: async (token: string, userData: UserProfile) => {
         await saveToken(token);
         set({ token, userProfile: userData, isLoading: false });
       },
@@ -33,7 +47,7 @@ export const useAuthStore = create(
     }),
     {
       name: "auth-storage",
-      getStorage: () => AsyncStorage,
+      storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({
         userProfile: state.userProfile,
       }),

@@ -1,6 +1,6 @@
 import * as SecureStore from "expo-secure-store";
 
-export async function saveToken(token) {
+export async function saveToken(token: string): Promise<void> {
   try {
     await SecureStore.setItemAsync("authToken", token);
     console.log("Token saved securely.");
@@ -9,7 +9,7 @@ export async function saveToken(token) {
   }
 }
 
-export async function getToken() {
+export async function getToken(): Promise<string | null> {
   try {
     return await SecureStore.getItemAsync("authToken");
   } catch (error) {
@@ -18,7 +18,7 @@ export async function getToken() {
   }
 }
 
-export async function deleteToken() {
+export async function deleteToken(): Promise<void> {
   try {
     await SecureStore.deleteItemAsync("authToken");
     console.log("Token deleted securely.");

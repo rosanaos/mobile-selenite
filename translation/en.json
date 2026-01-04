@@ -1,31 +1,34 @@
 {
   "base": {
     "username": "User",
+    "avatar": "/public/global/img/avatar.svg",
     "avatar_alt": "Profile image",
+    "background": "/public/global/img/background.svg",
     "background_alt": "Background image",
-    "search_alt": "Search animation"
+    "search": "/public/global/img/search.gif",
+    "search_alt": "Search animation",
+    "anywhere": "You’ve reached the end"
   },
   "login": {
-    "page_title": "Login",
+    "page_title": "Sign in",
     "title": "Access your account",
     "subtitle": "Log in to Selenite and continue your journey of sharing and creativity.",
     "email": "Email",
     "password": "Password",
-    "button": "Login",
-    "loading": "Loading...",
-    "register_text": "Don't have an account yet?",
+    "button": "Sign in",
+    "register_text": "Don’t have an account?",
     "register_link": "Create your account"
   },
   "register": {
     "page_title": "Create account",
-    "title": "Sign up to Selenite",
+    "title": "Join Selenite",
     "subtitle": "Join the community and share your talent, knowledge, and creativity.",
     "username": "Username",
     "email": "Email",
     "password": "Password",
     "confirm_password": "Confirm password",
     "birth": "Date of birth",
-    "birth_sub": "This information is private and will not be shown publicly or used to personalize content.",
+    "birth_sub": "This information is private and will not be displayed publicly or used to personalize content.",
     "day": "Day",
     "month": "Month",
     "year": "Year",
@@ -39,11 +42,9 @@
     "conversation": "Messages",
     "notification": "Notifications",
     "definition": "Settings",
-    "profile": "Profile",
-    "signout": "Sign out"
+    "add_post": "New post"
   },
   "home": {
-    "add_post": "New post",
     "page_title": "Home",
     "view_all": "All",
     "view_communities": "Communities",
@@ -57,27 +58,72 @@
     "view_likes": "Favorites"
   },
   "notifications": {
-    "page_title": "Notifications"
+    "page_title": "Notifications",
+    "community": {
+      "title": "New notification in the community ",
+      "subtitle": "Click the notification to open the community."
+    },
+    "user": {
+      "title": "New notification from the user ",
+      "subtitle": "Click the notification to open the profile."
+    }
   },
   "conversations": {
-    "page_title": "Messages"
+    "page_title": "Messages",
+    "sub_title": "Community Chat",
+    "conversation": {
+      "none": "You have no conversations yet.",
+      "end": "You’ve reached the end of your conversations."
+    },
+    "image": {
+      "send": "Sent an image.",
+      "button": "Image"
+    },
+    "message": "Write a message...",
+    "send": "Send",
+    "back": "Back"
   },
   "definitions": {
     "page_title": "Settings",
     "language": {
-      "name": "Portuguese",
+      "name": "English",
       "title": "Language",
-      "sub_title": "Choose the application language."
+      "sub_title": "Select the application language."
     },
     "theme": {
       "title": "Theme",
-      "sub_title": "Switch between light and dark mode.",
+      "sub_title": "Choose between light or dark mode.",
       "light": "Light",
       "dark": "Dark"
-    }
+    },
+    "profile": {
+      "title": "Profile changes",
+      "sub_title": "Click to edit your profile information.",
+      "name": {
+        "title": "Change name",
+        "sub_title": "Update your profile name.",
+        "input": "Type here...",
+        "send": "Save",
+        "success": "Name updated successfully."
+      },
+      "avatar": {
+        "title": "Change avatar",
+        "sub_title": "Update your avatar image.",
+        "input": "Select image",
+        "send": "Save",
+        "success": "Avatar updated successfully."
+      },
+      "background": {
+        "title": "Change background",
+        "sub_title": "Update your profile background image.",
+        "input": "Select image",
+        "send": "Save",
+        "success": "Background updated successfully."
+      }
+    },
+    "signout": "Sign out"
   },
   "create_post": {
-    "title": "New post",
     "exclusive_options": {
       "0": "Non-exclusive post",
       "1": "Exclusive post"
@@ -88,18 +134,18 @@
   },
   "create_community": {
     "title": "Create community",
-    "description": "Here you can create your communities",
+    "description": "Create your communities here.",
     "name": {
       "title": "Community name",
-      "description": "Enter the community name"
+      "description": "Enter the community name."
     },
     "avatar": {
       "title": "Profile image",
-      "description": "Upload the profile image"
+      "description": "Upload the profile image."
     },
     "background": {
       "title": "Background image",
-      "description": "Upload the background image"
+      "description": "Upload the background image."
     },
     "submit": "Create"
   },
@@ -112,5 +158,55 @@
     "write": "Write a comment...",
     "send": "Send",
     "no_comments": "No comments yet"
+  },
+  "warnings": {
+    "auth": {
+      "login": "Unable to sign in.",
+      "logout": "Unable to sign out.",
+      "verify": "Unable to verify authentication.",
+      "register": "Unable to complete the registration."
+    },
+    "post": {
+      "create": "Unable to create the post."
+    },
+    "comment": {
+      "create": "Unable to create the comment.",
+      "get": "Unable to retrieve comments.",
+      "likes_handler": "Unable to process post likes."
+    },
+    "definitions": {
+      "name": "Unable to change the name.",
+      "avatar": "Unable to change the avatar.",
+      "background": "Unable to change the background.",
+      "main": "Unable to load settings."
+    },
+    "home": {
+      "get_communities": "Unable to retrieve communities.",
+      "get_posts": "Unable to load the home feed."
+    },
+    "notifications": {
+      "get": "Unable to load notifications."
+    },
+    "profile": {
+      "user_info": "Unable to retrieve user information.",
+      "user_posts": "Unable to retrieve user posts.",
+      "community_info": "Unable to retrieve community information.",
+      "community_posts": "Unable to retrieve community posts.",
+      "create_community": "Unable to create the community.",
+      "membership": "Unable to verify community membership.",
+      "members": "Unable to retrieve community members.",
+      "follow": {
+        "to_follow": "Unable to follow the profile or community.",
+        "following": "Unable to check if you follow the profile or community.",
+        "num_follow": "Unable to retrieve follower count."
+      }
+    },
+    "conversations": {
+      "conversations": "Unable to load your conversations.",
+      "messages": "Unable to load messages.",
+      "send_message": "Unable to send the message.",
+      "reload": "Unable to check for new messages."
+    },
+    "image": "The image is too large (max 500KB)."
   }
 }

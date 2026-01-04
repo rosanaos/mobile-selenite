@@ -1,9 +1,13 @@
 {
   "base": {
     "username": "Utilizador",
+    "avatar": "/public/global/img/avatar.svg",
     "avatar_alt": "Imagem de perfil",
+    "background": "/public/global/img/background.svg",
     "background_alt": "Imagem de fundo",
-    "search_alt": "Animação de pesquisa"
+    "search": "/public/global/img/search.gif",
+    "search_alt": "Animação de pesquisa",
+    "anywhere": "Atingiste o fim"
   },
   "login": {
     "page_title": "Entrar",
@@ -12,7 +16,6 @@
     "email": "E-mail",
     "password": "Senha",
     "button": "Entrar",
-    "loading": "A carregar...",
     "register_text": "Ainda não tem conta?",
     "register_link": "Crie a sua conta"
   },
@@ -25,7 +28,7 @@
     "password": "Senha",
     "confirm_password": "Confirmar senha",
     "birth": "Data de nascimento",
-    "birth_sub": "Esta informação é privada e não será mostrada publicamente nem usada para personalizar o conteúdo.",
+    "birth_sub": "Esta informação é privada e não será exibida publicamente nem usada para personalizar conteúdo.",
     "day": "Dia",
     "month": "Mês",
     "year": "Ano",
@@ -39,11 +42,9 @@
     "conversation": "Mensagens",
     "notification": "Notificações",
     "definition": "Definições",
-    "profile": "Perfil",
-    "signout": "Sair"
+    "add_post": "Nova publicação"
   },
   "home": {
-    "add_post": "Nova publicação",
     "page_title": "Início",
     "view_all": "Tudo",
     "view_communities": "Comunidades",
@@ -57,27 +58,72 @@
     "view_likes": "Favoritos"
   },
   "notifications": {
-    "page_title": "Notificações"
+    "page_title": "Notificações",
+    "community": {
+      "title": "Nova notificação na comunidade ",
+      "subtitle": "Clique na notificação para aceder à comunidade."
+    },
+    "user": {
+      "title": "Nova notificação do utilizador ",
+      "subtitle": "Clique na notificação para aceder ao perfil."
+    }
   },
   "conversations": {
-    "page_title": "Mensagens"
+    "page_title": "Mensagens",
+    "sub_title": "Chat da Comunidade",
+    "conversation": {
+      "none": "Ainda não tem conversas.",
+      "end": "Chegou ao fim das conversas."
+    },
+    "image": {
+      "send": "Enviou uma imagem.",
+      "button": "Imagem"
+    },
+    "message": "Escreve uma mensagem...",
+    "send": "Enviar",
+    "back": "Voltar"
   },
   "definitions": {
     "page_title": "Definições",
     "language": {
       "name": "Português",
       "title": "Idioma",
-      "sub_title": "Escolha o idioma da aplicação."
+      "sub_title": "Selecione o idioma da aplicação."
     },
     "theme": {
       "title": "Tema",
-      "sub_title": "Alterne entre modo claro e escuro.",
+      "sub_title": "Escolha entre modo claro ou escuro.",
       "light": "Claro",
       "dark": "Escuro"
-    }
+    },
+    "profile": {
+      "title": "Alterações no perfil",
+      "sub_title": "Clique para alterar as informações do perfil.",
+      "name": {
+        "title": "Alterar nome",
+        "sub_title": "Atualize o nome do seu perfil.",
+        "input": "Escreva aqui...",
+        "send": "Guardar",
+        "success": "Nome atualizado com sucesso."
+      },
+      "avatar": {
+        "title": "Alterar avatar",
+        "sub_title": "Atualize a imagem do seu avatar.",
+        "input": "Selecionar imagem",
+        "send": "Guardar",
+        "success": "Avatar atualizado com sucesso."
+      },
+      "background": {
+        "title": "Alterar fundo",
+        "sub_title": "Atualize a imagem de fundo do seu perfil.",
+        "input": "Selecionar imagem",
+        "send": "Guardar",
+        "success": "Fundo atualizado com sucesso."
+      }
+    },
+    "signout": "Terminar sessão"
   },
   "create_post": {
-    "title": "Nova publicação",
     "exclusive_options": {
       "0": "Publicação não exclusiva",
       "1": "Publicação exclusiva"
@@ -88,18 +134,18 @@
   },
   "create_community": {
     "title": "Criar comunidade",
-    "description": "Aqui pode criar as suas comunidades",
+    "description": "Crie aqui as suas comunidades.",
     "name": {
       "title": "Nome da comunidade",
-      "description": "Insira o nome da comunidade"
+      "description": "Insira o nome da comunidade."
     },
     "avatar": {
       "title": "Imagem de perfil",
-      "description": "Carregue a imagem de perfil"
+      "description": "Carregue a imagem de perfil."
     },
     "background": {
       "title": "Imagem de fundo",
-      "description": "Carregue a imagem de fundo"
+      "description": "Carregue a imagem de fundo."
     },
     "submit": "Criar"
   },
@@ -112,5 +158,55 @@
     "write": "Escreva um comentário...",
     "send": "Enviar",
     "no_comments": "Ainda sem comentários"
+  },
+  "warnings": {
+    "auth": {
+      "login": "Não foi possível iniciar sessão.",
+      "logout": "Não foi possível terminar sessão.",
+      "verify": "Não foi possível verificar a autenticação.",
+      "register": "Não foi possível concluir o registo."
+    },
+    "post": {
+      "create": "Não foi possível criar a publicação."
+    },
+    "comment": {
+      "create": "Não foi possível criar o comentário.",
+      "get": "Não foi possível obter os comentários.",
+      "likes_handler": "Não foi possível processar os gostos da publicação."
+    },
+    "definitions": {
+      "name": "Não foi possível alterar o nome.",
+      "avatar": "Não foi possível alterar o avatar.",
+      "background": "Não foi possível alterar o fundo.",
+      "main": "Não foi possível carregar as definições."
+    },
+    "home": {
+      "get_communities": "Não foi possível obter as comunidades.",
+      "get_posts": "Não foi possível carregar a página inicial."
+    },
+    "notifications": {
+      "get": "Não foi possível carregar as notificações."
+    },
+    "profile": {
+      "user_info": "Não foi possível obter as informações do utilizador.",
+      "user_posts": "Não foi possível obter as publicações do utilizador.",
+      "community_info": "Não foi possível obter as informações da comunidade.",
+      "community_posts": "Não foi possível obter as publicações da comunidade.",
+      "create_community": "Não foi possível criar a comunidade.",
+      "membership": "Não foi possível verificar a adesão à comunidade.",
+      "members": "Não foi possível obter os membros da comunidade.",
+      "follow": {
+        "to_follow": "Não foi possível seguir o perfil ou comunidade.",
+        "following": "Não foi possível verificar se segue o perfil ou comunidade.",
+        "num_follow": "Não foi possível obter o número de seguidores."
+      }
+    },
+    "conversations": {
+      "conversations": "Não foi possível carregar as suas conversas.",
+      "messages": "Não foi possível carregar as mensagens.",
+      "send_message": "Não foi possível enviar a mensagem.",
+      "reload": "Não foi possível verificar novas mensagens."
+    },
+    "image": "A imagem é demasiado grande (máx. 500KB)."
   }
 }

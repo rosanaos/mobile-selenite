@@ -1,0 +1,212 @@
+{
+  "base": {
+    "username": "משתמש",
+    "avatar": "/public/global/img/avatar.svg",
+    "avatar_alt": "תמונת פרופיל",
+    "background": "/public/global/img/background.svg",
+    "background_alt": "תמונת רקע",
+    "search": "/public/global/img/search.gif",
+    "search_alt": "אנימציית חיפוש",
+    "anywhere": "הגעת לסוף"
+  },
+  "login": {
+    "page_title": "התחברות",
+    "title": "היכנס לחשבון שלך",
+    "subtitle": "התחבר ל‑Selenite והמשך במסע השיתוף והיצירה שלך.",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "button": "התחבר",
+    "register_text": "אין לך חשבון?",
+    "register_link": "צור חשבון"
+  },
+  "register": {
+    "page_title": "יצירת חשבון",
+    "title": "הצטרף ל‑Selenite",
+    "subtitle": "הצטרף לקהילה ושתף את הכישרון, הידע והיצירתיות שלך.",
+    "username": "שם משתמש",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "confirm_password": "אישור סיסמה",
+    "birth": "תאריך לידה",
+    "birth_sub": "מידע זה פרטי ולא יוצג בפומבי או ישמש להתאמת תוכן.",
+    "day": "יום",
+    "month": "חודש",
+    "year": "שנה",
+    "button": "הרשמה",
+    "signin_text": "כבר יש לך חשבון?",
+    "signin_link": "התחבר"
+  },
+  "navbar": {
+    "home": "דף הבית",
+    "username": "משתמש",
+    "conversation": "הודעות",
+    "notification": "התראות",
+    "definition": "הגדרות",
+    "add_post": "פוסט חדש"
+  },
+  "home": {
+    "page_title": "דף הבית",
+    "view_all": "הכול",
+    "view_communities": "קהילות",
+    "view_search": "חקירה"
+  },
+  "profile": {
+    "page_title": "פרופיל",
+    "follows": "עוקבים",
+    "view_all": "פוסטים",
+    "view_communities": "קהילות",
+    "view_likes": "מועדפים"
+  },
+  "notifications": {
+    "page_title": "התראות",
+    "community": {
+      "title": "התראה חדשה בקהילה ",
+      "subtitle": "לחץ על ההתראה כדי לעבור לקהילה."
+    },
+    "user": {
+      "title": "התראה חדשה מהמשתמש ",
+      "subtitle": "לחץ על ההתראה כדי לעבור לפרופיל."
+    }
+  },
+  "conversations": {
+    "page_title": "הודעות",
+    "sub_title": "צ׳אט הקהילה",
+    "conversation": {
+      "none": "אין לך שיחות עדיין.",
+      "end": "הגעת לסוף השיחות."
+    },
+    "image": {
+      "send": "שלחת תמונה.",
+      "button": "תמונה"
+    },
+    "message": "כתוב הודעה...",
+    "send": "שלח",
+    "back": "חזרה"
+  },
+  "definitions": {
+    "page_title": "הגדרות",
+    "language": {
+      "name": "עברית",
+      "title": "שפה",
+      "sub_title": "בחר את שפת האפליקציה."
+    },
+    "theme": {
+      "title": "ערכת נושא",
+      "sub_title": "בחר בין מצב בהיר או כהה.",
+      "light": "בהיר",
+      "dark": "כהה"
+    },
+    "profile": {
+      "title": "שינויי פרופיל",
+      "sub_title": "לחץ כדי לערוך את פרטי הפרופיל שלך.",
+      "name": {
+        "title": "שינוי שם",
+        "sub_title": "עדכן את שם הפרופיל שלך.",
+        "input": "הקלד כאן...",
+        "send": "שמור",
+        "success": "השם עודכן בהצלחה."
+      },
+      "avatar": {
+        "title": "שינוי תמונת פרופיל",
+        "sub_title": "עדכן את תמונת הפרופיל שלך.",
+        "input": "בחר תמונה",
+        "send": "שמור",
+        "success": "תמונת הפרופיל עודכנה בהצלחה."
+      },
+      "background": {
+        "title": "שינוי רקע",
+        "sub_title": "עדכן את תמונת הרקע שלך.",
+        "input": "בחר תמונה",
+        "send": "שמור",
+        "success": "תמונת הרקע עודכנה בהצלחה."
+      }
+    },
+    "signout": "התנתק"
+  },
+  "create_post": {
+    "exclusive_options": {
+      "0": "פוסט רגיל",
+      "1": "פוסט בלעדי"
+    },
+    "textarea": "כתוב משהו...",
+    "file_input": "העלה תמונה",
+    "submit": "פרסם"
+  },
+  "create_community": {
+    "title": "יצירת קהילה",
+    "description": "צור את הקהילות שלך כאן.",
+    "name": {
+      "title": "שם הקהילה",
+      "description": "הזן את שם הקהילה."
+    },
+    "avatar": {
+      "title": "תמונת פרופיל",
+      "description": "העלה תמונת פרופיל."
+    },
+    "background": {
+      "title": "תמונת רקע",
+      "description": "העלה תמונת רקע."
+    },
+    "submit": "צור"
+  },
+  "post": {
+    "avatar": "תמונת פרופיל",
+    "text": "תוכן הפוסט",
+    "image": "תמונת הפוסט"
+  },
+  "post_visualizer": {
+    "write": "כתוב תגובה...",
+    "send": "שלח",
+    "no_comments": "אין תגובות עדיין"
+  },
+  "warnings": {
+    "auth": {
+      "login": "לא ניתן להתחבר.",
+      "logout": "לא ניתן להתנתק.",
+      "verify": "לא ניתן לאמת את זהות המשתמש.",
+      "register": "לא ניתן להשלים את ההרשמה."
+    },
+    "post": {
+      "create": "לא ניתן ליצור את הפוסט."
+    },
+    "comment": {
+      "create": "לא ניתן ליצור תגובה.",
+      "get": "לא ניתן לטעון תגובות.",
+      "likes_handler": "לא ניתן לעבד לייקים."
+    },
+    "definitions": {
+      "name": "לא ניתן לשנות את השם.",
+      "avatar": "לא ניתן לשנות את תמונת הפרופיל.",
+      "background": "לא ניתן לשנות את הרקע.",
+      "main": "לא ניתן לטעון את ההגדרות."
+    },
+    "home": {
+      "get_communities": "לא ניתן לטעון קהילות.",
+      "get_posts": "לא ניתן לטעון את דף הבית."
+    },
+    "notifications": {
+      "get": "לא ניתן לטעון התראות."
+    },
+    "profile": {
+      "user_info": "לא ניתן לטעון את פרטי המשתמש.",
+      "user_posts": "לא ניתן לטעון את הפוסטים של המשתמש.",
+      "community_info": "לא ניתן לטעון את פרטי הקהילה.",
+      "community_posts": "לא ניתן לטעון את פוסטים של הקהילה.",
+      "create_community": "לא ניתן ליצור קהילה.",
+      "membership": "לא ניתן לבדוק את החברות בקהילה.",
+      "members": "לא ניתן לטעון את חברי הקהילה.",
+      "follow": {
+        "to_follow": "לא ניתן לעקוב אחרי המשתמש או הקהילה.",
+        "following": "לא ניתן לבדוק את מצב המעקב.",
+        "num_follow": "לא ניתן לטעון את מספר העוקבים."
+      }
+    },
+    "conversations": {
+      "conversations": "לא ניתן לטעון את השיחות שלך.",
+      "messages": "לא ניתן לטעון הודעות.",
+      "send_message": "לא ניתן לשלוח את ההודעה.",
+      "reload": "לא ניתן לבדוק הודעות חדשות."
+    },
+    "image": "התמונה גדולה מדי (מקסימום 500KB)."
+  }
+}
