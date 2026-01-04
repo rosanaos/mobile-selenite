@@ -28,13 +28,19 @@ export default function Definitions() {
   return (
     <View style={styles.safeArea}>
       <StatusBar style={isDark ? "light" : "dark"} />
-      <Text style={styles.header}>
-        {i18n.t("definitions.page_title", { locale: lang })}
-      </Text>
+      <View style={styles.headerContainer}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.back}>
+          <Text style={styles.text}>{"<-"}</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.header}>
+          {i18n.t("definitions.page_title", { locale: lang })}
+        </Text>
+      </View>
 
       <View style={styles.container}>
         <View style={styles.item}>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={styles.label}>
               {i18n.t("definitions.theme.title", { locale: lang })}
             </Text>
@@ -54,7 +60,7 @@ export default function Definitions() {
         <Separator />
 
         <View style={styles.itemDropdown}>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={styles.label}>
               {i18n.t("definitions.language.title", { locale: lang })}
             </Text>
@@ -79,6 +85,25 @@ export default function Definitions() {
               ))}
             </Picker>
           </View>
+        </View>
+
+        <Separator />
+
+        <View style={styles.item}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.label}>
+              {i18n.t("definitions.profile.title", { locale: lang })}
+            </Text>
+            <Text style={styles.labelSecondary}>
+              {i18n.t("definitions.profile.sub_title", { locale: lang })}
+            </Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => router.push("/definitions/avatarDefinitions")}
+            style={styles.button}
+          >
+            <Text style={styles.text}>{"=>"}</Text>
+          </TouchableOpacity>
         </View>
 
         <Separator />

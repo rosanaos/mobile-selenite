@@ -50,7 +50,7 @@ export default function RootLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!token}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="definitions" />
+        <Stack.Screen name="definitions/index" />
         <Stack.Screen name="create_post" />
       </Stack.Protected>
       <Stack.Protected guard={!token}>

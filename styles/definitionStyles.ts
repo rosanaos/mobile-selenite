@@ -7,14 +7,29 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
     safeArea: {
       flex: 1,
       paddingTop: insets.top,
+      gap: 8,
       backgroundColor: colors.backgroundSecondary,
       color: colors.text,
     },
+    headerContainer: {
+      paddingHorizontal: 16,
+      flexDirection: "row",
+      gap: 16,
+      alignItems: "center",
+    },
     header: {
-      padding: 16,
       fontSize: 24,
       fontWeight: "bold",
       color: colors.text,
+    },
+    back: {
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 8,
+      backgroundColor: colors.background,
+      overflow: "hidden",
     },
     container: {
       flex: 1,
@@ -37,7 +52,7 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      minHeight: 50,
+      gap: 16,
     },
     label: {
       fontSize: 16,
@@ -74,13 +89,22 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       backgroundColor: colors.backgroundSecondary,
       overflow: "hidden",
     },
+    input: {
+      maxWidth: 128,
+      paddingHorizontal: 16,
+      borderWidth: 1,
+      borderColor: colors.borderSecondary,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      color: colors.text,
+      overflow: "hidden",
+    },
     button: {
       padding: 8,
       borderWidth: 1,
       borderColor: colors.borderSecondary,
       borderRadius: 8,
       backgroundColor: colors.backgroundSecondary,
-      overflow: "hidden",
     },
     text: {
       color: colors.text,
