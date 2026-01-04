@@ -1,21 +1,26 @@
+import Post from "@/components/posts/post";
+import { createStyles } from "@/styles/homeStyles";
+import { useTheme } from "@/theme/useTheme";
+import { PostI } from "@/utils/interfaces";
 import { i18n } from "@/utils/language/i18n";
-import { useLanguageStore } from "@/utils/language/languageState";
 import { useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { StatusBar } from "expo-status-bar";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { PostType } from "../../utils/interfaces";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getAllPosts } from "./../../api/home/get_posts";
-import Post from "./../../components/posts/post";
 import { useAuthStore } from "./../../utils/auth/useAuthStore";
 
 export default function Index() {
-  const [postsData, setPostsData] = useState<PostType[]>([]);
+  const [postsData, setPostsData] = useState<PostI[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  const { lang } = useLanguageStore();
-  const { token, loading: authLoading } = useAuthStore();
+  const { colors, isDark } = useTheme();
+  const insets = useSafeAreaInsets();
+  const styles = useMemo(() => createStyles(colors, insets), [colors, insets]);
+
+  const { token, isLoading: authLoading } = useAuthStore();
   const router = useRouter();
 
   const fetchData = useCallback(async () => {
@@ -44,14 +49,18 @@ export default function Index() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <View style={styles.safeArea}>
+      <StatusBar style={isDark ? "light" : "dark"} />
       <View>
-        <TouchableOpacity onPress={() => router.push("/create_post")}>
-          <Text>{i18n.t("home.add_post")}</Text>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => router.push("/create_post")}
+        >
+          <Text style={styles.text}>{i18n.t("navbar.add_post")}</Text>
         </TouchableOpacity>
       </View>
 
-      <View style={{ marginVertical: 20, flex: 1 }}>
+      <View style={styles.container}>
         <FlatList
           data={postsData}
           keyExtractor={(item) => item.post_id.toString()}
@@ -64,6 +73,6 @@ export default function Index() {
           }}
         />
       </View>
-    </SafeAreaView>
+    </View>
   );
 }

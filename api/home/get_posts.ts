@@ -1,8 +1,8 @@
 import { URL } from "@/config";
-import { Post } from "@/utils/interfaces";
+import { PostI } from "@/utils/interfaces";
 import { verify_status } from "@/utils/verify_status";
 
-export async function getAllPosts(token: string): Promise<Post[]> {
+export async function getAllPosts(token: string): Promise<PostI[]> {
   try {
     const res: Response = await fetch(`${URL}posts&method=GET`, {
       method: "GET",
@@ -19,7 +19,7 @@ export async function getAllPosts(token: string): Promise<Post[]> {
       throw new Error(errorData.error || "Failed to fetch posts");
     }
 
-    const posts: Post[] = await res.json();
+    const posts: PostI[] = await res.json();
     return posts;
   } catch (err) {
     console.error("Error loading posts:", err);

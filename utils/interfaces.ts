@@ -6,7 +6,7 @@ export interface LoginResponse {
   };
 }
 
-export interface Post {
+export interface PostI {
   post_id: number;
   author_id: number;
   community_id: number | null;
