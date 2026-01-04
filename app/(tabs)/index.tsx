@@ -6,7 +6,13 @@ import { i18n } from "@/utils/language/i18n";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  RefreshControl,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getAllPosts } from "./../../api/home/get_posts";
 import { useAuthStore } from "./../../utils/auth/useAuthStore";
@@ -24,9 +30,13 @@ export default function Index() {
   const router = useRouter();
 
   const fetchData = useCallback(async () => {
+    if (!token) return; // Segurança extra
+
     try {
-      const data = await getAllPosts(token);
+      const data = await getAllPosts(token as string);
       setPostsData(data);
+    } catch (error) {
+      console.error("Erro ao carregar posts:", error);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -38,20 +48,34 @@ export default function Index() {
 
     if (!token) {
       router.replace("/login");
-      return;
+    } else {
+      fetchData();
     }
-
-    fetchData();
   }, [token, authLoading, fetchData]);
 
+  const handleRefresh = () => {
+    setRefreshing(true);
+    fetchData();
+  };
+
   if (authLoading || loading) {
-    return <Text>Loading...</Text>;
+    return (
+      <View
+        style={[
+          styles.safeArea,
+          { justifyContent: "center", alignItems: "center" },
+        ]}
+      >
+        <Text style={styles.text}>Loading...</Text>
+      </View>
+    );
   }
 
   return (
     <View style={styles.safeArea}>
       <StatusBar style={isDark ? "light" : "dark"} />
-      <View>
+
+      <View style={{ padding: 10 }}>
         <TouchableOpacity
           style={styles.button}
           onPress={() => router.push("/create_post")}
@@ -64,13 +88,18 @@ export default function Index() {
         <FlatList
           data={postsData}
           keyExtractor={(item) => item.post_id.toString()}
-          renderItem={({ item }) => <Post info={item} />}
+          renderItem={({ item }) => (
+            <Post info={item} token={token as string} />
+          )}
           contentContainerStyle={{ paddingBottom: 40 }}
-          refreshing={refreshing}
-          onRefresh={() => {
-            setRefreshing(true);
-            fetchData();
-          }}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              tintColor={colors.text}
+              colors={[colors.text]}
+            />
+          }
         />
       </View>
     </View>
