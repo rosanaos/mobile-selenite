@@ -1,11 +1,20 @@
 import { ThemeColors } from "@/theme/colors";
 import { StyleSheet } from "react-native";
+import { EdgeInsets } from "react-native-safe-area-context";
 
-export const createStyles = (colors: ThemeColors) =>
+export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
-      paddingHorizontal: 16,
+      paddingTop: insets.top,
+      paddingBottom: insets.bottom,
+      backgroundColor: colors.background,
+      color: colors.text,
+      gap: 8,
+    },
+    container: {
+      flex: 1,
+      padding: 16,
       backgroundColor: colors.background,
       color: colors.text,
       gap: 8,
@@ -14,6 +23,9 @@ export const createStyles = (colors: ThemeColors) =>
       fontSize: 24,
       fontWeight: "bold",
       color: colors.text,
+    },
+    postHeader: {
+      gap: 8,
     },
     label: {
       fontSize: 16,
@@ -57,5 +69,27 @@ export const createStyles = (colors: ThemeColors) =>
     },
     link: {
       color: colors.success,
+    },
+    back: {
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      borderWidth: 1,
+      borderColor: colors.borderSecondary,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      overflow: "hidden",
+    },
+    input: {
+      paddingHorizontal: 16,
+      borderWidth: 1,
+      borderColor: colors.borderSecondary,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      color: colors.text,
+      overflow: "hidden",
+    },
+    comment: {
+      padding: 16,
+      justifyContent: "center",
     },
   });

@@ -30,3 +30,13 @@ export interface PostI {
   avatar: string | null;
   avatar_mime: string | null;
 }
+
+export interface CommentI {
+  comment_id: number | string;
+  post_id?: number | string;
+  user_id?: number | string;
+  avatar?: string;
+  avatar_mime?: string;
+  text: string | null;
+  created_at?: string | null;
+}

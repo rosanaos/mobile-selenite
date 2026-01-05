@@ -6,6 +6,7 @@ import { i18n } from "@/utils/language/i18n";
 import { router } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";
 import Separator from "../separator";
 
@@ -16,7 +17,8 @@ type Props = {
 
 export default function Post({ info, token }: Props) {
   const { colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+  const insets = useSafeAreaInsets();
+  const styles = useMemo(() => createStyles(colors, insets), [colors, insets]);
 
   const [liked, setLiked] = useState(!!info.is_liked);
   const [likesCount, setLikesCount] = useState(info.likes || 0);
@@ -47,8 +49,21 @@ export default function Post({ info, token }: Props) {
 
   return (
     <View>
-      <View style={styles.safeArea} key={info.post_id}>
-        <TouchableOpacity style={styles.item}>
+      <View style={styles.container} key={info.post_id}>
+        <TouchableOpacity
+          style={styles.item}
+          onPress={() =>
+            info.community_id
+              ? router.push({
+                  pathname: "/community/[communityId]",
+                  params: { postId: info.community_id },
+                })
+              : router.push({
+                  pathname: "/user/[userId]",
+                  params: { userId: info.author_id },
+                })
+          }
+        >
           {info.avatar ? (
             <Image
               style={styles.smallAvatar}
@@ -62,14 +77,24 @@ export default function Post({ info, token }: Props) {
           </Text>
         </TouchableOpacity>
 
-        {info.text ? <Text style={styles.text}>{info.text}</Text> : null}
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => {
+            router.push({
+              pathname: "/post/[postId]",
+              params: { postId: info.post_id },
+            });
+          }}
+        >
+          {info.text ? <Text style={styles.text}>{info.text}</Text> : null}
 
-        {info.image && info.mime ? (
-          <Image
-            style={[styles.imageContent, { aspectRatio: 16 / 9 }]}
-            source={{ uri: `data:${info.mime};base64,${info.image}` }}
-          />
-        ) : null}
+          {info.image && info.mime ? (
+            <Image
+              style={[styles.imageContent, { aspectRatio: 16 / 9 }]}
+              source={{ uri: `data:${info.mime};base64,${info.image}` }}
+            />
+          ) : null}
+        </TouchableOpacity>
 
         <View style={styles.item}>
           <TouchableOpacity style={styles.item} onPress={onLikePress}>
