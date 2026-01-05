@@ -3,7 +3,13 @@ import { verify_status } from "@/utils/verify_status";
 
 export async function createPost(
   token: string,
-  payload: { text: string; image?: string | null; mime?: string | null }
+  payload: {
+    community_id: string | number | null | undefined;
+    text: string;
+    image?: string | null;
+    mime?: string | null;
+    exclusive?: boolean | number | null | undefined;
+  }
 ): Promise<[]> {
   try {
     const res: Response = await fetch(`${URL}posts&method=POST`, {

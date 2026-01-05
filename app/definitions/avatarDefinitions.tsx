@@ -97,7 +97,8 @@ export default function avatarDefinitions() {
 
   const pickAvatarImage = async () => {
     const result = await pickImage("avatar");
-    if (result && !result.canceled) {
+
+    if (result && !result.canceled && result.assets?.[0]) {
       const asset = result.assets[0];
       setAvatarBase64(asset.base64 || null);
 
@@ -134,7 +135,8 @@ export default function avatarDefinitions() {
 
   const pickBackgroundImage = async () => {
     const result = await pickImage("background");
-    if (result && !result.canceled) {
+
+    if (result && !result.canceled && result.assets?.[0]) {
       const asset = result.assets[0];
       setBackgroundBase64(asset.base64 || null);
 
@@ -214,6 +216,7 @@ export default function avatarDefinitions() {
               {i18n.t("definitions.profile.name.sub_title")}
             </Text>
           </View>
+
           <TextInput
             style={styles.input}
             placeholder={i18n.t("definitions.profile.name.input")}

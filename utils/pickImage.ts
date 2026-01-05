@@ -1,6 +1,6 @@
 import * as ImagePicker from "expo-image-picker";
 
-export default async function pickImage(option: string) {
+export default async function pickImage(option?: string) {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) {
     alert("Permissão para aceder às imagens é necessária!");

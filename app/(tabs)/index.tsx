@@ -3,6 +3,7 @@ import { createStyles } from "@/styles/homeStyles";
 import { useTheme } from "@/theme/useTheme";
 import { PostI } from "@/utils/interfaces";
 import { i18n } from "@/utils/language/i18n";
+import { useLanguageStore } from "@/utils/language/languageState";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -22,6 +23,8 @@ export default function Index() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
+  const { lang } = useLanguageStore();
+
   const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => createStyles(colors, insets), [colors, insets]);
@@ -30,7 +33,7 @@ export default function Index() {
   const router = useRouter();
 
   const fetchData = useCallback(async () => {
-    if (!token) return; // Segurança extra
+    if (!token) return;
 
     try {
       const data = await getAllPosts(token as string);
@@ -78,9 +81,11 @@ export default function Index() {
       <View style={{ padding: 10 }}>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => router.push("/create_post")}
+          onPress={() => router.push("/createPost")}
         >
-          <Text style={styles.text}>{i18n.t("navbar.add_post")}</Text>
+          <Text style={styles.text}>
+            {i18n.t("navbar.add_post", { locale: lang })}
+          </Text>
         </TouchableOpacity>
       </View>
 

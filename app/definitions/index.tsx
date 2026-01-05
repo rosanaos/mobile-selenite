@@ -40,7 +40,7 @@ export default function Definitions() {
 
       <View style={styles.container}>
         <View style={styles.item}>
-          <View style={{ flex: 1 }}>
+          <View style={{ flexShrink: 1 }}>
             <Text style={styles.label}>
               {i18n.t("definitions.theme.title", { locale: lang })}
             </Text>
@@ -60,7 +60,7 @@ export default function Definitions() {
         <Separator />
 
         <View style={styles.itemDropdown}>
-          <View style={{ flex: 1 }}>
+          <View>
             <Text style={styles.label}>
               {i18n.t("definitions.language.title", { locale: lang })}
             </Text>
