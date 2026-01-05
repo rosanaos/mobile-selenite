@@ -93,12 +93,7 @@ export default function Index() {
           )}
           contentContainerStyle={{ paddingBottom: 40 }}
           refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              tintColor={colors.text}
-              colors={[colors.text]}
-            />
+            <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
           }
         />
       </View>

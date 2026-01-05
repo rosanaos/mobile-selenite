@@ -6,6 +6,14 @@ export interface LoginResponse {
   };
 }
 
+export interface ProfileOption {
+  user_id?: number | string;
+  community_id?: number | string;
+  name: string;
+  avatar: string | null;
+  avatar_mime?: string | null;
+}
+
 export interface PostI {
   post_id: number;
   author_id: number;
