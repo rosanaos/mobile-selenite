@@ -56,7 +56,7 @@ export default function Post({ info, token }: Props) {
             info.community_id
               ? router.push({
                   pathname: "/community/[communityId]",
-                  params: { postId: info.community_id },
+                  params: { communityId: info.community_id },
                 })
               : router.push({
                   pathname: "/user/[userId]",

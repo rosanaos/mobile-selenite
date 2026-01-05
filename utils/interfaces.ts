@@ -10,8 +10,10 @@ export interface ProfileOption {
   user_id?: number | string;
   community_id?: number | string;
   name: string;
-  avatar: string | null;
+  avatar?: string | null;
   avatar_mime?: string | null;
+  background?: string | null;
+  background_mime?: string | null;
 }
 
 export interface PostI {
@@ -40,4 +42,11 @@ export interface CommentI {
   avatar_mime?: string;
   text: string | null;
   created_at?: string | null;
+}
+
+export interface FollowI {
+  member_count?: number | string;
+  followers_count?: number | string;
+  is_member?: boolean;
+  is_following?: boolean;
 }
