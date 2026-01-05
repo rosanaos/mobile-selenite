@@ -33,8 +33,9 @@ export interface PostI {
 
 export interface CommentI {
   comment_id: number | string;
-  post_id?: number | string;
-  user_id?: number | string;
+  post_id: number | string;
+  user_id: number | string;
+  name: string;
   avatar?: string;
   avatar_mime?: string;
   text: string | null;

@@ -92,4 +92,15 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       padding: 16,
       justifyContent: "center",
     },
+    inputComment: {
+      flex: 1,
+      height: "100%",
+      paddingHorizontal: 16,
+      borderWidth: 1,
+      borderColor: colors.borderSecondary,
+      borderRadius: 8,
+      backgroundColor: colors.backgroundSecondary,
+      color: colors.text,
+      overflow: "hidden",
+    },
   });
