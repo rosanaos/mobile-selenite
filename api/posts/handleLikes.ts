@@ -16,8 +16,6 @@ export async function handleLikes(
     ? `${URL}likes&id=${payload.post_id}&method=DELETE`
     : `${URL}likes&method=POST`;
 
-  console.log(payload);
-  console.log(url);
   try {
     const res = await fetch(url, {
       method: "POST",
