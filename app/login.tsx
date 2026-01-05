@@ -1,4 +1,4 @@
-import { handleLogin } from "@/api/auth/auth_login";
+import { handleLogin } from "@/api/auth/authLogin";
 import { createStyles } from "@/styles/loginStyles";
 import { useTheme } from "@/theme/useTheme";
 import { useAuthStore } from "@/utils/auth/useAuthStore";

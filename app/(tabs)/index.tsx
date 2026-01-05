@@ -15,7 +15,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getAllPosts } from "./../../api/home/get_posts";
+import { getAllPosts } from "../../api/home/getAllPosts";
 import { useAuthStore } from "./../../utils/auth/useAuthStore";
 
 export default function Index() {
