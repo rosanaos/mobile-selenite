@@ -31,12 +31,14 @@ interface Props {
   communityId?: number | string;
   setActiveTab: Dispatch<SetStateAction<"posts" | "communities" | "followers">>;
   activeTab: "posts" | "communities" | "followers";
+  onUserIdFetched: any;
 }
 
 export default function ProfileHeader({
   userId,
   communityId,
   setActiveTab,
+  onUserIdFetched,
 }: Props) {
   const [info, setInfo] = useState<ProfileOption | null>(null);
   const [followersCount, setFollowersCount] = useState<
@@ -69,6 +71,10 @@ export default function ProfileHeader({
       );
       const following = await isFollowing(token as string, communityId, userId);
 
+      if (infoData && onUserIdFetched) {
+        onUserIdFetched(infoData.user_id);
+      }
+
       setInfo(infoData);
       setFollowersCount(
         numFollower.followers_count
@@ -93,7 +99,7 @@ export default function ProfileHeader({
     } else {
       fetchData();
     }
-  }, [token, authLoading]);
+  }, [token, authLoading, communityId, userId, fetchData]);
 
   if (authLoading || loading || !info) {
     return (

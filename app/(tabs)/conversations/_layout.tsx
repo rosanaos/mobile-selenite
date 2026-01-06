@@ -8,7 +8,7 @@ export default function StackLayout() {
   return (
     <Stack>
       <Stack.Screen name="index" options={{ title: "Conversations" }} />
-      <Stack.Screen name="[conversationId]/index" />
+      <Stack.Screen name="[conversationId]" />
     </Stack>
   );
 }

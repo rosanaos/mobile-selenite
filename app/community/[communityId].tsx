@@ -16,7 +16,11 @@ import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function CommunityProfile() {
-  const { communityId, userId, name } = useLocalSearchParams();
+  const params = useLocalSearchParams();
+  const { communityId, name } = params;
+  const [currentUserId, setCurrentUserId] = useState<string | undefined>(
+    params.userId as string
+  );
 
   const [activeTab, setActiveTab] = useState<
     "posts" | "communities" | "followers"
@@ -42,11 +46,14 @@ export default function CommunityProfile() {
         const data = await getIdPosts(
           token,
           communityId as string,
-          userId as string
+          currentUserId as string
         );
         setPosts(data || []);
       } else if (activeTab === "communities") {
-        const data = await getCommunitiesFromUser(token, userId as string);
+        const data = await getCommunitiesFromUser(
+          token,
+          currentUserId as string
+        );
         setCommunities(data);
       } else if (activeTab === "followers") {
         const data = await getMembers(token, communityId as string);
@@ -57,7 +64,7 @@ export default function CommunityProfile() {
     } finally {
       setLoading(false);
     }
-  }, [token, userId, activeTab]);
+  }, [token, currentUserId, activeTab]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -66,7 +73,7 @@ export default function CommunityProfile() {
     } else {
       fetchData();
     }
-  }, [token, authLoading, activeTab, userId]);
+  }, [token, authLoading, activeTab, currentUserId]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -135,7 +142,8 @@ export default function CommunityProfile() {
         ListHeaderComponent={
           <ProfileHeader
             communityId={communityId as string}
-            userId={userId as string}
+            userId={currentUserId as string}
+            onUserIdFetched={(id: string) => setCurrentUserId(id)}
             setActiveTab={setActiveTab}
             activeTab={activeTab}
           />
