@@ -50,3 +50,15 @@ export interface FollowI {
   is_member?: boolean;
   is_following?: boolean;
 }
+
+export interface NotificationI {
+  notification_id: number | string;
+  type: string;
+  sent_at: string | null;
+  read_flag: number | boolean;
+  by_id: number | string | null;
+  community_name: string;
+  user_name: string;
+  avatar?: string;
+  avatar_mime?: string;
+}
