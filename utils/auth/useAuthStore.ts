@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { deleteToken, getToken, saveToken } from "./tokenStorage";
 
-interface UserProfile {
+export interface UserProfile {
   user_id: number;
   name: string;
 }

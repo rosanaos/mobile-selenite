@@ -74,3 +74,14 @@ export interface ConversationsI {
   last_message_author: string;
   is_unread: number | boolean;
 }
+
+export interface MessageI {
+  conversation_id: number | string;
+  user_id: number | string;
+  name: string;
+  text?: string;
+  image?: string;
+  image_mime?: string;
+  avatar?: string;
+  avatar_mime?: string;
+}
