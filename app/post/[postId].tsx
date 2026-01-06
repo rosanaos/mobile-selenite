@@ -130,7 +130,7 @@ export default function PostVisualizer() {
               onPress={() =>
                 router.push({
                   pathname: "/user/[userId]",
-                  params: { userId: item.user_id },
+                  params: { userId: item.user_id, name: item.name },
                 })
               }
             >

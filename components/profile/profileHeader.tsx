@@ -9,7 +9,14 @@ import { ProfileOption } from "@/utils/interfaces";
 import { i18n } from "@/utils/language/i18n";
 import { useLanguageStore } from "@/utils/language/languageState";
 import { router } from "expo-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import {
   Image,
   ImageBackground,
@@ -22,9 +29,15 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 interface Props {
   userId?: number | string;
   communityId?: number | string;
+  setActiveTab: Dispatch<SetStateAction<"posts" | "communities" | "followers">>;
+  activeTab: "posts" | "communities" | "followers";
 }
 
-export default function ProfileHeader({ userId, communityId }: Props) {
+export default function ProfileHeader({
+  userId,
+  communityId,
+  setActiveTab,
+}: Props) {
   const [info, setInfo] = useState<ProfileOption | null>(null);
   const [followersCount, setFollowersCount] = useState<
     number | string | undefined
@@ -66,7 +79,7 @@ export default function ProfileHeader({ userId, communityId }: Props) {
         following.is_following ? following.is_following : following.is_member
       );
     } catch (error) {
-      console.error("Erro ao carregar post:", error);
+      console.error("Error getting info:", error);
     } finally {
       setLoading(false);
     }
@@ -159,27 +172,30 @@ export default function ProfileHeader({ userId, communityId }: Props) {
       </View>
 
       <View style={styles.tabContainer}>
-        <TouchableOpacity style={[styles.tabButton, styles.activeTab]}>
+        <TouchableOpacity
+          style={[styles.tabButton, styles.activeTab]}
+          onPress={() => setActiveTab && setActiveTab("posts")}
+        >
           <Text style={styles.tabText}>
             {i18n.t("profile.view_all", { locale: lang })}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.tabButton}>
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => setActiveTab && setActiveTab("communities")}
+        >
           <Text style={styles.tabText}>
             {i18n.t("profile.view_communities", { locale: lang })}
           </Text>
         </TouchableOpacity>
-        {info.user_id == userProfile?.user_id ? (
-          <TouchableOpacity style={styles.tabButton}>
-            {info.community_id ? (
-              <Text style={styles.tabText}>
-                {i18n.t("profile.view_members", { locale: lang })}
-              </Text>
-            ) : (
-              <Text style={styles.tabText}>
-                {i18n.t("profile.follows", { locale: lang })}
-              </Text>
-            )}
+        {info.user_id == userProfile?.user_id && info.community_id ? (
+          <TouchableOpacity
+            style={styles.tabButton}
+            onPress={() => setActiveTab && setActiveTab("followers")}
+          >
+            <Text style={styles.tabText}>
+              {i18n.t("profile.view_members", { locale: lang })}
+            </Text>
           </TouchableOpacity>
         ) : null}
       </View>

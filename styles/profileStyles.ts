@@ -38,12 +38,17 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
     },
     profileInfoContent: {
       marginTop: 48,
+      marginHorizontal: 16,
       alignItems: "center",
       gap: 8,
     },
     profileName: {
       fontSize: 24,
       fontWeight: "bold",
+      alignSelf: "center",
+      alignItems: "center",
+      alignContent: "center",
+      justifyContent: "center",
       color: colors.text,
     },
     followersBadge: {
@@ -79,5 +84,45 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
     tabText: {
       color: colors.text,
       fontWeight: "600",
+    },
+    button: {
+      width: 50,
+      height: 50,
+      alignItems: "center",
+      justifyContent: "center",
+      borderWidth: 1,
+      borderRadius: 8,
+      borderColor: colors.borderSecondary,
+      backgroundColor: colors.backgroundSecondary,
+      overflow: "hidden",
+    },
+    label: {
+      flexShrink: 1,
+      fontSize: 24,
+      fontWeight: "bold",
+      color: colors.text,
+    },
+    profileHeader: {
+      width: "100%",
+      paddingTop: insets.top + 8,
+      paddingBottom: 8,
+      paddingHorizontal: 16,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      backgroundColor: colors.background,
+    },
+    profileLittleContainer: {
+      padding: 16,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: colors.background,
+    },
+    smallAvatar: {
+      width: 32,
+      height: 32,
+      borderRadius: 32,
+      objectFit: "cover",
     },
   });

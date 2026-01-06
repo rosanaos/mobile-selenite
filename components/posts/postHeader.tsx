@@ -28,11 +28,15 @@ export const PostHeader = ({
             info.community_id
               ? router.push({
                   pathname: "/community/[communityId]",
-                  params: { communityId: info.community_id },
+                  params: {
+                    communityId: info.community_id,
+                    userId: info.author_id,
+                    name: info.name,
+                  },
                 })
               : router.push({
                   pathname: "/user/[userId]",
-                  params: { userId: info.author_id },
+                  params: { userId: info.author_id, name: info.name },
                 })
           }
         >

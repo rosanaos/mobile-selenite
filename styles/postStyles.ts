@@ -41,6 +41,9 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       alignItems: "center",
       gap: 8,
     },
+    content: {
+      gap: 8,
+    },
     button: {
       padding: 16,
       height: "100%",

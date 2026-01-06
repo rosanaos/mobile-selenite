@@ -11,7 +11,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: i18n.t("navbar.home"),
+          title: i18n.t("navbar.home", { locale: lang }),
           tabBarIcon: ({ color }) => (
             <MaterialIcons size={28} name="home" color={color} />
           ),
@@ -21,7 +21,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="conversations"
         options={{
-          title: i18n.t("navbar.conversation"),
+          title: i18n.t("navbar.conversation", { locale: lang }),
           tabBarIcon: ({ color }) => (
             <MaterialIcons size={28} name="chat" color={color} />
           ),
@@ -31,7 +31,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="notifications"
         options={{
-          title: i18n.t("navbar.notification"),
+          title: i18n.t("navbar.notification", { locale: lang }),
           tabBarIcon: ({ color }) => (
             <MaterialIcons size={28} name="notifications" color={color} />
           ),
@@ -39,9 +39,9 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="profile/[profileId]"
+        name="profile"
         options={{
-          title: i18n.t("navbar.profile"),
+          title: i18n.t("navbar.notification", { locale: lang }),
           tabBarIcon: ({ color }) => (
             <MaterialIcons size={28} name="person" color={color} />
           ),

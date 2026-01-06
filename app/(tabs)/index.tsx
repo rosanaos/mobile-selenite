@@ -1,4 +1,5 @@
 import Post from "@/components/posts/post";
+import Separator from "@/components/separator";
 import { createStyles } from "@/styles/homeStyles";
 import { useTheme } from "@/theme/useTheme";
 import { PostI } from "@/utils/interfaces";
@@ -96,7 +97,8 @@ export default function Index() {
           renderItem={({ item }) => (
             <Post info={item} token={token as string} />
           )}
-          contentContainerStyle={{ paddingBottom: 40 }}
+          contentContainerStyle={{ paddingBottom: insets.bottom }}
+          ItemSeparatorComponent={() => <Separator />}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
           }
