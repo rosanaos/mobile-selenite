@@ -21,7 +21,7 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       paddingHorizontal: 16,
       paddingVertical: 12,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.borderSecondary,
       borderRadius: 8,
       backgroundColor: colors.background,
       overflow: "hidden",
@@ -41,6 +41,7 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       borderLeftWidth: 1,
       borderRightWidth: 1,
       borderColor: colors.borderSecondary,
+      overflow: "hidden",
     },
     text: {
       color: colors.text,

@@ -64,7 +64,7 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       borderRadius: 8,
     },
     followersText: {
-      color: "#FFF",
+      color: colors.text,
       fontSize: 14,
     },
     tabContainer: {
@@ -83,7 +83,7 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
     },
     tabText: {
       color: colors.text,
-      fontWeight: "600",
+      fontWeight: "bold",
     },
     button: {
       width: 50,

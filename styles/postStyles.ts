@@ -28,6 +28,7 @@ export const createStyles = (colors: ThemeColors, insets: EdgeInsets) =>
       gap: 8,
     },
     label: {
+      flexShrink: 1,
       fontSize: 16,
       color: colors.text,
       fontWeight: "bold",
