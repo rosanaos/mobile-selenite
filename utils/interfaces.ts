@@ -62,3 +62,15 @@ export interface NotificationI {
   avatar?: string;
   avatar_mime?: string;
 }
+
+export interface ConversationsI {
+  conversation_id: number | string;
+  community_id: number | string;
+  name: string;
+  avatar?: string;
+  avatar_mime?: string;
+  last_message: string;
+  last_message_time: string;
+  last_message_author: string;
+  is_unread: number | boolean;
+}
