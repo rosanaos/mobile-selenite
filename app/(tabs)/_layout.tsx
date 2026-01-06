@@ -16,11 +16,11 @@ export default function TabLayout() {
         tabBarActiveTintColor: colors.success,
         tabBarInactiveTintColor: colors.textPlaceholder,
         tabBarStyle: {
-          backgroundColor: colors.background,
+          backgroundColor: colors.background, // Agora esta cor vai cobrir tudo
           borderTopWidth: 0,
           elevation: 0,
-          height: 60,
-          marginBottom: insets.bottom,
+          height: 60 + insets.bottom, // Aumentamos a altura para incluir a zona segura
+          paddingBottom: insets.bottom > 0 ? insets.bottom - 10 : 0, // Ajuste fino para os ícones não ficarem colados ao fundo
         },
         tabBarLabelStyle: {
           fontSize: 12,
@@ -62,7 +62,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: i18n.t("navbar.notification", { locale: lang }),
+          title: i18n.t("navbar.profile", { locale: lang }),
           tabBarIcon: ({ color }) => (
             <MaterialIcons size={28} name="person" color={color} />
           ),
